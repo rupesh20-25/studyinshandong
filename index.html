@@ -1,0 +1,1866 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study in Shandong · 留学山东</title>
+<meta name="description" content="Study in Shandong / 留学山东: concept prototype of the provincial international-student platform. Demo data.">
+<meta name="theme-color" content="#1d4ea0">
+<link rel="stylesheet" href="fonts/bricolage-grotesque/standard.css">
+<link rel="stylesheet" href="fonts/golos-text/index.css">
+<link rel="stylesheet" href="fonts/noto-sans-arabic/index.css" media="print" onload="this.media='all'">
+<style>
+:root{
+  --terra:#b5432c; --terra-deep:#8e3221; --terra-hi:#c9583f;
+  --cobalt:#1d4ea0; --cobalt-deep:#163d7f; --abyss:#0f2a57;
+  --plaster:#f3efe7; --plaster-2:#e9e2d4; --plaster-3:#ddd3c1;
+  --pine:#2e6a3e; --pine-soft:#dfe9dd;
+  --ink:#14202e; --ink-2:#465363; --ink-3:#6b7683;
+  --line:rgba(20,32,46,.14); --line-2:rgba(20,32,46,.08);
+  --on-sea:rgba(243,239,231,.82); --on-sea-line:rgba(243,239,231,.22);
+  --ring:#1d4ea0;
+  --display:"Bricolage Grotesque Variable","Golos Text Variable","Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Golos Text Variable","Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --cjk:"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --kr:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+  --ar:"Noto Sans Arabic Variable","Geeza Pro","Noto Naskh Arabic","Segoe UI","Tahoma",sans-serif;
+  --r:14px; --r-sm:10px;
+  --gutter:clamp(16px,4vw,48px);
+  --max:1320px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --shadow:0 18px 40px -18px rgba(20,32,46,.35), 0 2px 6px rgba(20,32,46,.08);
+  --tile:56px;
+  color-scheme:light;
+}
+:lang(zh){ --display:"Bricolage Grotesque Variable",var(--cjk); --body:"Golos Text Variable",var(--cjk); }
+:lang(ko){ --display:"Bricolage Grotesque Variable",var(--kr); --body:"Golos Text Variable",var(--kr); }
+:lang(ar){ --display:"Bricolage Grotesque Variable",var(--ar); --body:var(--ar); }
+:lang(ru){ --display:"Golos Text Variable","Bricolage Grotesque Variable",system-ui,sans-serif; }
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scrollbar-color:var(--cobalt) var(--plaster-2);scroll-padding-top:84px}
+body{margin:0;background:var(--plaster);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;caret-color:var(--terra);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+::selection{background:var(--cobalt);color:var(--plaster)}
+.on-dark ::selection,.on-dark::selection{background:var(--plaster);color:var(--cobalt)}
+::-webkit-scrollbar{width:12px;height:10px}
+::-webkit-scrollbar-track{background:var(--plaster-2)}
+::-webkit-scrollbar-thumb{background:var(--cobalt);border-radius:10px;border:3px solid var(--plaster-2)}
+::-webkit-scrollbar-thumb:hover{background:var(--terra)}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:6px}
+.on-dark{--ring:var(--plaster);color:var(--plaster)}
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.02;letter-spacing:-.02em;text-wrap:balance;font-weight:800}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.measure{max-width:68ch}
+.zh-tag{font-family:var(--cjk);font-weight:600;letter-spacing:0;opacity:.62;font-size:.5em;margin-inline-start:.35em;white-space:nowrap}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:var(--ink);color:var(--plaster);padding:10px 14px;border-radius:8px}
+.skip:focus{top:12px}
+
+/* ---------- icons ---------- */
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.i.sm{width:16px;height:16px}
+.i.lg{width:24px;height:24px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:48px;padding:.7em 1.25em;border-radius:12px;border:1.5px solid transparent;font-weight:650;font-size:1rem;line-height:1.1;text-decoration:none;white-space:nowrap;transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn:hover{text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none}
+.btn-commit{background:var(--terra);color:var(--plaster);box-shadow:0 10px 22px -12px rgba(142,50,33,.8)}
+.btn-commit:hover{background:var(--terra-deep)}
+.btn-ghost{border-color:currentColor;background:transparent}
+.btn-ghost:hover{background:rgba(20,32,46,.06)}
+.on-dark .btn-ghost:hover{background:rgba(243,239,231,.12)}
+.btn-sea{background:var(--cobalt);color:var(--plaster)}
+.btn-sea:hover{background:var(--cobalt-deep)}
+.btn-quiet{background:var(--plaster-2);color:var(--ink)}
+.btn-quiet:hover{background:var(--plaster-3)}
+.btn-sm{min-height:38px;padding:.5em .9em;font-size:.92rem;border-radius:10px}
+.link-arrow{display:inline-flex;align-items:center;gap:.4em;font-weight:650;text-decoration:none}
+.link-arrow .i{transition:transform .3s var(--ease)}
+.link-arrow:hover .i{transform:translateX(4px)}
+[dir="rtl"] .link-arrow .i,[dir="rtl"] .flip{transform:scaleX(-1)}
+[dir="rtl"] .link-arrow:hover .i{transform:scaleX(-1) translateX(4px)}
+
+/* ---------- roof-tile edge (signature) ---------- */
+.roof{position:relative;height:calc(var(--tile)*.56);background:var(--below,var(--cobalt));z-index:2}
+.roof::before,.roof::after{content:"";position:absolute;inset-inline:0;top:0;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-size:var(--tile) 100%;mask-size:var(--tile) 100%}
+.roof::before{height:100%;background:var(--terra-deep);-webkit-mask-image:var(--tile-shape);mask-image:var(--tile-shape);-webkit-mask-position:calc(var(--tile)/2) 0;mask-position:calc(var(--tile)/2) 0}
+.roof::after{height:78%;background:var(--terra);-webkit-mask-image:var(--tile-shape);mask-image:var(--tile-shape);-webkit-mask-position:0 0;mask-position:0 0}
+:root{--tile-shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 32' preserveAspectRatio='none'%3E%3Cpath d='M0 0H56V12C56 23 47 32 36 32H20C9 32 0 23 0 12Z' fill='%23000'/%3E%3Crect x='0' y='0' width='56' height='9' fill='%23000'/%3E%3C/svg%3E")}
+.roof.up{transform:scaleY(-1);margin-bottom:-1px}
+.roof-line{height:6px;background:var(--terra)}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;inset-inline:0;top:0;z-index:50;color:var(--plaster);transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease)}
+.hdr::before{content:"";position:absolute;inset:0 0 -40px 0;background:linear-gradient(to bottom,rgba(15,42,87,.55),rgba(15,42,87,0));pointer-events:none;transition:opacity .35s}
+.hdr.solid{background:var(--plaster);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.hdr.solid::before{opacity:0}
+.hdr .bar{position:relative;display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;letter-spacing:-.01em;line-height:1}
+.logo svg{width:34px;height:34px}
+.logo .l-en{font-size:1.12rem;font-stretch:88%}
+.logo .l-zh{font-family:var(--cjk);font-size:.78rem;font-weight:600;opacity:.8;letter-spacing:.12em;margin-top:3px}
+.nav{display:flex;align-items:center;gap:2px;margin-inline-start:auto}
+.nav a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:550;font-size:.96rem}
+.nav a:hover{background:rgba(243,239,231,.14)}
+.hdr.solid .nav a:hover{background:var(--plaster-2)}
+.nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 currentColor;border-radius:0}
+.hdr-actions{display:flex;align-items:center;gap:8px}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid currentColor;background:transparent;font-weight:600;font-size:.92rem}
+.lang-menu{position:absolute;inset-inline-end:var(--gutter);top:64px;background:var(--plaster);color:var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:6px;min-width:190px;display:none;list-style:none;margin:0}
+.lang-menu.open{display:block}
+.lang-menu button{display:flex;width:100%;justify-content:space-between;gap:16px;padding:10px 12px;border:0;background:none;border-radius:8px;text-align:start;font-size:.98rem}
+.lang-menu button:hover{background:var(--plaster-2)}
+.lang-menu button[aria-checked="true"]{color:var(--cobalt);font-weight:700}
+.lang-menu small{color:var(--ink-3);font-size:.78rem}
+.lang-short{display:none}
+@media (max-width:560px){.lang-long{display:none}.lang-short{display:inline}.lang-btn{padding:0 10px}.logo .l-en{font-size:1rem}}
+.menu-btn{display:none;width:44px;height:44px;border-radius:10px;border:1.5px solid currentColor;background:transparent;align-items:center;justify-content:center}
+.hdr .btn-apply{min-height:40px;padding:.5em 1em}
+@media (max-width:1080px){
+  .hdr-actions{margin-inline-start:auto}
+  .nav,.hdr .btn-apply{display:none}
+  .menu-btn{display:inline-flex}
+}
+.sheet{position:fixed;inset:0;z-index:60;background:var(--cobalt);color:var(--plaster);display:flex;flex-direction:column;padding:16px var(--gutter) 32px;transform:translateY(-102%);transition:transform .5s var(--ease);overflow:auto}
+.sheet.open{transform:none}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;height:56px}
+.sheet nav{display:flex;flex-direction:column;margin-top:18px}
+.sheet nav a{font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1.1;padding:10px 0;text-decoration:none;border-bottom:1px solid var(--on-sea-line)}
+.sheet .langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.sheet .langs button{border:1.5px solid var(--on-sea-line);background:transparent;border-radius:999px;padding:8px 14px;font-size:.95rem}
+.sheet .langs button[aria-checked="true"]{background:var(--plaster);color:var(--cobalt);border-color:var(--plaster)}
+
+/* ---------- concept label ---------- */
+.concept{position:fixed;inset-inline-start:12px;bottom:12px;z-index:40;background:var(--ink);color:var(--plaster);font-size:.75rem;font-weight:600;letter-spacing:.01em;padding:6px 10px;border-radius:999px;display:flex;align-items:center;gap:6px;box-shadow:0 6px 16px -8px rgba(20,32,46,.6);pointer-events:none}
+.concept i{width:7px;height:7px;border-radius:50%;background:var(--terra);display:block}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--cobalt)}
+.stage{position:relative;height:clamp(360px,60svh,700px);overflow:hidden;background:var(--abyss)}
+.beat{position:absolute;inset:0;opacity:0;transition:opacity 1.4s var(--ease)}
+.beat.on{opacity:1}
+.beat video,.beat .kb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.beat video{background:transparent}
+.beat .kb{background-size:cover;background-position:center}
+.beat.field-terra{background:var(--terra-deep)}
+.beat.field-sea{background:var(--abyss)}
+.beat.field-pine{background:#24533a}
+.beat.on .kb{animation:kb 9s linear both}
+@keyframes kb{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-2%,-1.5%,0)}}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,42,87,.35) 0%,rgba(15,42,87,0) 28%,rgba(15,42,87,0) 70%,rgba(15,42,87,.45) 100%);pointer-events:none}
+.stage-ui{position:absolute;inset-inline:0;bottom:22px;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;color:var(--plaster)}
+.cap{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.cap .pin{width:30px;height:30px;border-radius:50%;background:rgba(243,239,231,.18);backdrop-filter:blur(6px);display:grid;place-items:center}
+.cap small{display:block;font-weight:500;opacity:.85;font-size:.8rem}
+.reel-ctl{display:flex;align-items:center;gap:12px}
+.ticks{display:flex;gap:6px}
+.ticks button{width:34px;height:20px;padding:0;border:0;background:none;display:flex;align-items:center}
+.ticks button span{display:block;height:3px;width:100%;background:rgba(243,239,231,.35);border-radius:3px;overflow:hidden;position:relative}
+.ticks button span::after{content:"";position:absolute;inset:0;background:var(--plaster);transform:scaleX(0);transform-origin:left}
+.ticks button.done span::after{transform:scaleX(1)}
+.ticks button.on span::after{animation:tick var(--beat,6s) linear forwards}
+.paused .ticks button.on span::after{animation-play-state:paused}
+@keyframes tick{to{transform:scaleX(1)}}
+[dir="rtl"] .ticks button span::after{transform-origin:right}
+.pp{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(243,239,231,.6);background:rgba(15,42,87,.3);color:var(--plaster);display:grid;place-items:center}
+.band{position:relative;background:var(--cobalt);padding:clamp(20px,3vw,34px) 0 clamp(36px,4vw,56px)}
+.band-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.title{font-size:clamp(3.1rem,8.2vw,6rem);font-stretch:76%;line-height:.9;letter-spacing:-.025em;margin-top:-.08em}
+.title .zh{display:block;font-family:var(--cjk);font-weight:800;font-size:.5em;letter-spacing:.06em;line-height:1.1;margin-top:.18em;color:var(--plaster);opacity:.92}
+
+.hero-sub{margin-top:16px;color:var(--on-sea);max-width:52ch;font-size:1.05rem}
+.finder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld label,.fld .lbl{font-size:.8rem;font-weight:650;letter-spacing:.01em;color:inherit;opacity:.88}
+.select,.input{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fffdf9;color:var(--ink);padding:10px 14px;font-size:1rem;line-height:1.2}
+.select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314202e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:right 12px center;padding-inline-end:38px}
+[dir="rtl"] .select{background-position:left 12px center}
+.select:hover,.input:hover{border-color:rgba(20,32,46,.35)}
+.input:focus,.select:focus{border-color:var(--cobalt)}
+.on-dark .select,.on-dark .input{border-color:transparent}
+.input[aria-invalid="true"],.select[aria-invalid="true"]{border-color:var(--terra);background:#fff6f2}
+.input::placeholder{color:#6b7683}
+.finder-actions{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.finder-actions .btn-commit{min-width:200px}
+.finder-note{font-size:.88rem;color:var(--on-sea);margin-inline-start:6px}
+@media (max-width:960px){
+  .band-grid{grid-template-columns:1fr;align-items:start}
+  .finder{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  :root{--tile:40px}
+  .stage{height:clamp(300px,50svh,460px)}
+  .finder-actions .btn{flex:1 1 100%}
+  .finder-note{margin:2px 0 0}
+  .stage-ui{bottom:14px}
+  .ticks button{width:22px}
+  .cap{font-size:.86rem}
+}
+
+/* motion moment: hero load */
+.intro .stage .beat.on{animation:fadeIn 1.6s var(--ease) both}
+.intro .hero .roof::after{animation:lay 1.2s .25s var(--ease) both}
+.intro .hero .roof::before{animation:lay 1.2s .1s var(--ease) both}
+.intro .title{animation:rise 1.1s .45s var(--ease) both}
+.intro .hero-sub,.intro .finder{animation:rise 1.1s .62s var(--ease) both}
+@keyframes fadeIn{from{opacity:.35;filter:blur(10px) saturate(.6)}to{opacity:1;filter:none}}
+@keyframes lay{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+[dir="rtl"] .intro .hero .roof::after,[dir="rtl"] .intro .hero .roof::before{animation-name:layR}
+@keyframes layR{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes rise{from{opacity:.001;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(64px,9vw,128px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.h2{font-size:clamp(2.2rem,5vw,4rem);font-stretch:84%}
+.lede{margin-top:14px;color:var(--ink-2);max-width:62ch;font-size:1.08rem}
+.on-dark .lede{color:var(--on-sea)}
+.sea{background:var(--cobalt);color:var(--plaster)}
+.ink-field{background:var(--ink);color:var(--plaster)}
+.terra-field{background:var(--terra);color:var(--plaster)}
+.plaster-2{background:var(--plaster-2)}
+
+/* city strip */
+.cities-big{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
+.city-feature{position:relative;border-radius:var(--r);overflow:hidden;min-height:clamp(380px,46vw,600px);color:var(--plaster);background:var(--abyss);display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;isolation:isolate}
+.city-feature.jn{background:#24533a}
+.city-feature video,.city-feature .kb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;background-size:cover;background-position:center}
+.city-feature .kb.kb2{opacity:0;animation:xfade 14s ease-in-out infinite,kbslow 18s ease-in-out infinite alternate}
+.city-feature .kb{animation:kbslow 18s ease-in-out infinite alternate}
+@keyframes kbslow{from{transform:scale(1.03)}to{transform:scale(1.16) translate(-1.5%,1%)}}
+@keyframes xfade{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.city-feature::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(10,22,40,.9) 0%,rgba(10,22,40,.55) 42%,rgba(10,22,40,0) 72%)}
+.city-feature .body{padding:clamp(20px,3vw,36px)}
+.city-feature h3{font-size:clamp(2.6rem,5.4vw,4.6rem);font-stretch:80%}
+.city-feature h3 .zh-tag{opacity:.85}
+.city-feature .hook{font-size:1.15rem;margin-top:8px;max-width:40ch}
+.city-feature .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:.92rem;color:rgba(243,239,231,.9)}
+.city-feature .facts span{display:inline-flex;align-items:center;gap:6px}
+.city-feature .go{margin-top:18px}
+.city-feature:hover .link-arrow .i{transform:translateX(4px)}
+.city-tag{position:absolute;top:16px;inset-inline-start:16px;font-size:.78rem;font-weight:600;background:rgba(10,22,40,.5);padding:4px 10px;border-radius:999px}
+.cities-small{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:16px}
+.city-s{position:relative;display:flex;flex-direction:column;text-decoration:none}
+.city-s .ph{aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--plaster-3)}
+.city-s .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.city-s:hover .ph img{transform:scale(1.05)}
+.city-s .ph.field{display:flex;align-items:flex-end;padding:14px;background:var(--terra);color:var(--plaster);font-family:var(--cjk);font-weight:800;font-size:2.4rem;line-height:1}
+.city-s h4{font-size:1.2rem;margin-top:12px;font-stretch:90%}
+.city-s h4 .zh-tag{font-size:.72em}
+.city-s p{font-size:.9rem;color:var(--ink-2);margin-top:4px;line-height:1.45}
+@media (max-width:1080px){.cities-small{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  .cities-big{grid-template-columns:1fr}
+  .city-feature{min-height:440px}
+  .cities-small{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);gap:12px;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);padding-bottom:8px}
+  .city-s{flex:0 0 62%;scroll-snap-align:start}
+}
+
+/* universities billing */
+.billing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.headliner{position:relative;border-radius:var(--r);overflow:hidden;background:var(--abyss);color:var(--plaster);text-decoration:none;display:flex;flex-direction:column;min-height:460px;isolation:isolate}
+.headliner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s var(--ease)}
+.headliner:hover img{transform:scale(1.04)}
+.headliner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(15,42,87,.96) 0%,rgba(15,42,87,.78) 48%,rgba(15,42,87,.2) 100%)}
+.headliner .body{margin-top:auto;padding:clamp(20px,3vw,34px)}
+.headliner .cn{font-family:var(--cjk);font-weight:700;font-size:1.25rem;letter-spacing:.06em;opacity:.9}
+.headliner h3{font-size:clamp(2.2rem,4.2vw,3.6rem);font-stretch:80%;margin-top:6px}
+.headliner .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(243,239,231,.16);white-space:nowrap}
+.chip.solid{background:var(--plaster-2);color:var(--ink)}
+.chip.pine{background:var(--pine-soft);color:var(--pine)}
+.chip.sea{background:#dbe4f3;color:var(--cobalt-deep)}
+.chip.live{background:var(--pine);color:var(--plaster)}
+.chip.soon{background:transparent;border:1px solid var(--on-sea-line);color:var(--on-sea)}
+.headliner .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.lineup{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--on-sea-line);padding-top:28px}
+.lineup-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.lineup-head h3{font-size:clamp(1.5rem,2.6vw,2rem);font-stretch:88%}
+.lineup ol{list-style:none;margin:18px 0 0;padding:0;columns:3 260px;column-gap:40px}
+.lineup li{break-inside:avoid;display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--on-sea-line);font-size:.96rem}
+.lineup li b{font-weight:600}
+.lineup li span{font-size:.8rem;color:var(--on-sea);white-space:nowrap}
+.lineup .more{margin-top:22px;font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3vw,2.4rem);font-stretch:82%}
+.lineup .more small{display:block;font-family:var(--body);font-weight:400;font-size:.9rem;color:var(--on-sea);margin-top:6px}
+@media (max-width:760px){.billing{grid-template-columns:1fr}.headliner{min-height:400px}}
+
+/* reels */
+.reels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding-bottom:12px;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scrollbar-color:var(--terra) rgba(243,239,231,.12)}
+.reel{flex:0 0 clamp(220px,22vw,290px);aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;position:relative;scroll-snap-align:start;background:var(--abyss);color:var(--plaster);isolation:isolate}
+.reel:nth-child(3n+2){background:var(--terra-deep)}
+.reel:nth-child(3n){background:#24533a}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.reel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(10,18,30,.85) 0%,rgba(10,18,30,0) 55%)}
+.reel .rb{position:absolute;inset-inline:0;bottom:0;padding:18px}
+.reel q{display:block;font-family:var(--display);font-weight:700;font-size:1.22rem;line-height:1.15;quotes:"\201C" "\201D"}
+.reel .who{margin-top:10px;font-size:.85rem;opacity:.9}
+.reel .syn{position:absolute;top:12px;inset-inline-start:12px;font-size:.7rem;font-weight:650;background:rgba(10,18,30,.55);padding:3px 8px;border-radius:999px}
+.reel .tag{position:absolute;top:12px;inset-inline-end:12px}
+.reels-note{margin-top:14px;font-size:.85rem;color:var(--on-sea)}
+
+/* events */
+.events-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.ev-media{position:sticky;top:96px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--terra-deep);isolation:isolate;color:var(--plaster)}
+.ev-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.ev-media .cap2{position:absolute;bottom:14px;inset-inline-start:14px;font-size:.8rem;background:rgba(10,18,30,.55);padding:4px 10px;border-radius:999px}
+.ev-list{list-style:none;margin:0;padding:0}
+.ev{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.ev:first-child{border-top:1px solid var(--line)}
+.ev .d{font-family:var(--display);font-weight:800;line-height:.9;font-stretch:80%}
+.ev .d b{display:block;font-size:2.6rem;color:var(--cobalt)}
+.ev .d b.mo{font-size:1.9rem;padding-top:.2em}
+.ev .d span{font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.ev h4{font-size:1.3rem;font-stretch:92%;line-height:1.15}
+.ev p{font-size:.92rem;color:var(--ink-2);margin-top:4px}
+.ev .where{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--ink-2);white-space:nowrap}
+@media (max-width:860px){
+  .events-grid{grid-template-columns:1fr}
+  .ev-media{position:relative;top:0;aspect-ratio:16/10}
+  .ev{grid-template-columns:72px minmax(0,1fr);gap:14px}
+  .ev .where{grid-column:2}
+  .ev .d b{font-size:2.1rem}
+}
+
+/* scholarships */
+.sch-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button,.toggle{border:1.5px solid var(--line);background:#fffdf9;border-radius:999px;padding:8px 14px;font-size:.92rem;font-weight:600;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:var(--plaster)}
+.toggle{display:inline-flex;align-items:center;gap:8px}
+.toggle[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:var(--plaster)}
+.ledger{border-top:2px solid var(--ink)}
+.sch{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line);transition:opacity .3s}
+.sch.dim{opacity:.32}
+.sch h3{font-size:1.45rem;font-stretch:88%;line-height:1.1}
+.sch .cn{font-family:var(--cjk);color:var(--ink-2);font-size:.95rem;margin-top:4px}
+.sch .amt{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--pine);font-stretch:85%;line-height:1.1}
+.sch ul{margin:8px 0 0;padding-inline-start:18px;color:var(--ink-2);font-size:.95rem}
+.sch ul li{margin:3px 0}
+.sch .how{font-size:.92rem;color:var(--ink-2)}
+.sch .how b{color:var(--ink);display:block;margin-bottom:4px}
+.src{font-size:.8rem;color:var(--ink-3);margin-top:8px}
+@media (max-width:860px){.sch{grid-template-columns:1fr;gap:10px}}
+
+/* friends */
+.friends{position:relative;overflow:hidden}
+.friends .big{font-family:var(--cjk);font-weight:900;font-size:clamp(3rem,10.5vw,8.5rem);line-height:1;letter-spacing:.02em;white-space:nowrap}
+.friends .big-wrap{overflow:hidden}
+.friends .quote{font-family:var(--display);font-size:clamp(1.5rem,3vw,2.4rem);font-weight:700;font-stretch:88%;line-height:1.15;max-width:28ch;margin-top:28px}
+.friends-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:36px}
+.series{list-style:none;margin:0;padding:0}
+.series li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid rgba(243,239,231,.28)}
+.series li b{font-family:var(--display);font-weight:800;font-size:1.3rem;font-stretch:88%}
+.series li span{font-size:.85rem;opacity:.85;white-space:nowrap}
+.friends p.body{color:rgba(243,239,231,.92);max-width:56ch}
+.hash{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hash span{border:1.5px solid rgba(243,239,231,.5);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.9rem}
+@media (max-width:860px){.friends-grid{grid-template-columns:1fr}}
+
+/* footer */
+.ftr{background:var(--ink);color:var(--plaster);padding:clamp(48px,7vw,88px) 0 90px}
+.ftr-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:40px}
+.ftr h4{font-size:1rem;font-family:var(--body);font-weight:700;letter-spacing:.02em;margin-bottom:12px;opacity:.75}
+.ftr ul{list-style:none;margin:0;padding:0}
+.ftr li{margin:6px 0}
+.ftr a{text-decoration:none}
+.ftr a:hover{text-decoration:underline}
+.social{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.social a{width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(243,239,231,.25);display:grid;place-items:center;transition:background-color .25s,border-color .25s}
+.social a:hover{background:var(--plaster);color:var(--ink);border-color:var(--plaster)}
+.credits{margin-top:44px;padding-top:22px;border-top:1px solid rgba(243,239,231,.16);font-size:.8rem;line-height:1.6;color:rgba(243,239,231,.7);max-width:none}
+.credits b{color:var(--plaster);font-weight:600}
+@media (max-width:860px){.ftr-grid{grid-template-columns:1fr 1fr}.ftr-grid>div:first-child{grid-column:1/-1}}
+
+/* ---------- inner pages ---------- */
+.page-top{padding-top:72px}
+.phead{background:var(--cobalt);color:var(--plaster);padding:clamp(48px,6vw,80px) 0 clamp(28px,4vw,44px)}
+.phead h1{font-size:clamp(2.6rem,6vw,5rem);font-stretch:80%}
+.phead p{color:var(--on-sea);margin-top:12px;max-width:62ch}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--on-sea);margin-bottom:18px}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+
+/* directory */
+.dir-bar{position:sticky;top:72px;z-index:20;background:var(--plaster);border-bottom:1px solid var(--line);padding:14px 0}
+.dir-filters{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.dir-filters .fld label{color:var(--ink-2);opacity:1}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-size:.95rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.check input{width:20px;height:20px;accent-color:var(--pine)}
+.dir-count{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 12px;flex-wrap:wrap}
+.dir-count b{font-family:var(--display);font-size:1.6rem;font-stretch:85%}
+.illus{font-size:.82rem;color:var(--ink-3);display:inline-flex;align-items:center;gap:6px}
+.prog-table{width:100%;border-collapse:collapse;font-size:.96rem}
+.prog-table th{text-align:start;font-size:.78rem;font-weight:700;letter-spacing:.03em;color:var(--ink-2);padding:10px 12px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.prog-table td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.prog-table tr:hover td{background:rgba(29,78,160,.04)}
+.prog-table .pn{font-weight:650}
+.prog-table .pn small{display:block;font-weight:400;color:var(--ink-2);font-size:.85rem}
+.prog-table td.num{white-space:nowrap}
+.prog-table .acts{display:flex;gap:6px;justify-content:flex-end}
+.empty{padding:48px 0;text-align:center;color:var(--ink-2)}
+.empty h3{font-size:1.6rem;color:var(--ink);margin-bottom:8px}
+@media (max-width:1080px){.dir-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.dir-filters .fld:first-child{grid-column:1/-1}}
+@media (max-width:760px){
+  .dir-bar{position:relative;top:0}
+  .dir-filters{grid-template-columns:1fr 1fr}
+  .prog-table thead{display:none}
+  .prog-table,.prog-table tbody,.prog-table tr,.prog-table td{display:block;width:100%}
+  .prog-table tr{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+  .prog-table td{border:0;padding:2px 0;text-align:start!important}
+  .prog-table td[data-k]::before{content:attr(data-k);display:block;font-size:.72rem;font-weight:700;color:var(--ink-3)}
+  .prog-table td.pn,.prog-table td.acts-td{grid-column:1/-1}
+  .prog-table .acts{justify-content:flex-start;margin-top:8px}
+}
+
+/* university page */
+.uhero{position:relative;height:clamp(380px,62svh,640px);background:var(--abyss);overflow:hidden;color:var(--plaster);isolation:isolate}
+.uhero video,.uhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.uhero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(15,42,87,.88) 0%,rgba(15,42,87,.2) 55%,rgba(15,42,87,.4) 100%)}
+.uhero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:36px}
+.uhero .cn{font-family:var(--cjk);font-weight:800;font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:.08em}
+.uhero h1{font-size:clamp(2.6rem,6.4vw,5.6rem);font-stretch:78%;margin-top:6px}
+.uhero .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.uhero .stand{position:absolute;top:88px;inset-inline-end:var(--gutter);font-size:.75rem;background:rgba(10,18,30,.5);padding:4px 10px;border-radius:999px}
+.kfacts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.kfacts div{padding:18px 16px 18px 0;border-bottom:1px solid var(--line)}
+.kfacts dt{font-size:.78rem;font-weight:700;color:var(--ink-2);letter-spacing:.02em}
+.kfacts dd{margin:6px 0 0;font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.15;font-stretch:88%}
+@media (max-width:960px){.kfacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.brochure{margin-top:clamp(48px,6vw,80px);background:#fffdf9;border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.bro-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px clamp(18px,3vw,32px);background:var(--cobalt);color:var(--plaster)}
+.bro-head h2{font-size:clamp(1.6rem,3vw,2.4rem);font-stretch:85%}
+.bro-head .cn{font-family:var(--cjk);font-weight:700;opacity:.85;margin-top:4px}
+.tabs{display:flex;gap:4px;padding:0 clamp(12px,2vw,24px);border-bottom:1px solid var(--line);overflow-x:auto;background:#fffdf9}
+.tabs button{border:0;background:none;padding:16px 14px;font-weight:650;color:var(--ink-2);white-space:nowrap;box-shadow:inset 0 -3px 0 transparent;border-radius:0}
+.tabs button[aria-selected="true"]{color:var(--cobalt);box-shadow:inset 0 -3px 0 var(--cobalt)}
+.tabs button:hover{color:var(--ink)}
+.tabpanel{padding:clamp(18px,3vw,32px)}
+.req-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.req-grid h4{font-size:1.2rem;margin-bottom:8px;font-stretch:90%}
+.req-grid ul,.steps-list{margin:0;padding-inline-start:18px;color:var(--ink-2)}
+.req-grid li{margin:5px 0}
+.steps-list li{margin:10px 0;padding-inline-start:4px}
+.steps-list li b{color:var(--ink)}
+@media (max-width:860px){.req-grid{grid-template-columns:1fr}}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:12px}
+.gallery figure{margin:0;border-radius:12px;overflow:hidden;background:var(--plaster-3);position:relative}
+.gallery figure:first-child{grid-row:1/3}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;bottom:8px;inset-inline-start:8px;font-size:.75rem;background:rgba(10,18,30,.6);color:var(--plaster);padding:3px 8px;border-radius:999px}
+@media (max-width:760px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}.gallery figure:first-child{grid-column:1/-1;grid-row:auto}}
+.ustick{position:sticky;bottom:0;z-index:30;background:var(--plaster);border-top:1px solid var(--line);padding:10px 0;display:none}
+@media (max-width:760px){.ustick{display:block}.ustick .btn{width:100%}}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+@media (max-width:860px){.two-col{grid-template-columns:1fr}}
+.mini-ev{list-style:none;margin:0;padding:0}
+.mini-ev li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.mini-ev .d{font-family:var(--display);font-weight:800;color:var(--terra);font-size:1.1rem;line-height:1.1}
+.mini-ev b{display:block;font-size:1.05rem}
+.mini-ev span{font-size:.9rem;color:var(--ink-2)}
+
+/* cities page */
+.city-deep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.city-deep .media{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;position:relative;background:var(--abyss);position:sticky;top:96px}
+.city-deep .media video,.city-deep .media img,.city-deep .media .kb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center}
+.city-deep .media .kb{animation:kbslow 18s ease-in-out infinite alternate}
+.city-deep h2{font-size:clamp(2.6rem,6vw,5rem);font-stretch:78%}
+.saying{font-family:var(--cjk);font-size:1.3rem;font-weight:700;margin-top:18px;letter-spacing:.04em}
+.saying small{display:block;font-family:var(--body);font-weight:400;font-size:.92rem;color:var(--ink-2);letter-spacing:0;margin-top:4px}
+.hooks{list-style:none;margin:22px 0 0;padding:0}
+.hooks li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hooks li .i{margin-top:3px;color:var(--cobalt)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:0;margin-top:22px;border-top:2px solid var(--ink)}
+.kv dt,.kv dd{padding:11px 0;border-bottom:1px solid var(--line);margin:0}
+.kv dd{text-align:end;font-weight:650}
+.h3{font-size:1.5rem;font-stretch:88%;margin-top:34px}
+@media (max-width:860px){.city-deep{grid-template-columns:1fr}.city-deep .media{position:relative;top:0;aspect-ratio:16/11}}
+.range-chart{margin-top:16px}
+.rc-row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;padding:8px 0}
+.rc-row .lab{font-size:.92rem;font-weight:600}
+.rc-track{position:relative;height:30px;background:var(--plaster-2);border-radius:8px}
+.rc-bar{position:absolute;top:6px;bottom:6px;border-radius:6px;background:var(--cobalt)}
+.rc-bar.ref{background:var(--ink-3)}
+.rc-val.in{color:var(--plaster);padding-inline:0 10px}
+.rc-val{position:absolute;top:50%;transform:translateY(-50%);font-size:.8rem;font-weight:700;white-space:nowrap;padding-inline-start:8px}
+.rc-axis{display:flex;justify-content:space-between;font-size:.75rem;color:var(--ink-3);margin-inline-start:162px;margin-top:4px}
+@media (max-width:560px){.rc-row{grid-template-columns:1fr}.rc-axis{margin-inline-start:0}}
+
+/* ---------- apply ---------- */
+.apply-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(24px,4vw,56px);align-items:start;padding-block:clamp(28px,4vw,48px) 96px}
+@media (max-width:960px){.apply-wrap{grid-template-columns:1fr}}
+.stepper{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.stepper li{display:flex;flex-direction:column;gap:8px;font-size:.82rem;font-weight:650;color:var(--ink-3)}
+.stepper li::before{content:"";height:6px;border-radius:4px;background:var(--plaster-3)}
+.stepper li.done{color:var(--pine)}
+.stepper li.done::before{background:var(--pine)}
+.stepper li.cur{color:var(--cobalt)}
+.stepper li.cur::before{background:var(--cobalt)}
+.stepper .n{font-variant-numeric:tabular-nums}
+@media (max-width:560px){.stepper li span.t{display:none}.stepper li.cur span.t{display:inline}}
+.card{background:#fffdf9;border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(20px,3vw,36px)}
+.card h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-stretch:85%}
+.card .lede{margin-top:8px;font-size:1rem}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.form-grid .full{grid-column:1/-1}
+.form-grid .fld label{opacity:1;color:var(--ink);font-size:.88rem}
+.err{color:var(--terra-deep);font-size:.85rem;font-weight:600;display:flex;gap:6px;align-items:center}
+.hint{color:var(--ink-3);font-size:.84rem}
+@media (max-width:560px){.form-grid{grid-template-columns:1fr}}
+.form-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.pick-list{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pick{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;transition:border-color .2s,background-color .2s}
+.pick:hover{border-color:rgba(20,32,46,.35)}
+.pick.sel{border-color:var(--cobalt);background:#eef2fa}
+.pick.off{opacity:.45;cursor:not-allowed}
+.pick input{width:20px;height:20px;accent-color:var(--cobalt)}
+.pick b{display:block;font-weight:650}
+.pick small{color:var(--ink-2);font-size:.85rem}
+.pick .fee{font-size:.85rem;color:var(--ink-2);text-align:end;white-space:nowrap}
+.pick-count{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--cobalt)}
+.docs{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.doc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.doc b{font-weight:600}
+.doc .st{font-size:.84rem;color:var(--ink-3);display:flex;align-items:center;gap:6px;margin-top:2px}
+.doc.ok .st{color:var(--pine)}
+.doc .bar{height:4px;background:var(--plaster-2);border-radius:4px;margin-top:8px;overflow:hidden;max-width:260px}
+.doc .bar i{display:block;height:100%;background:var(--cobalt);width:0;transition:width .9s var(--ease)}
+.req-tag{font-size:.72rem;font-weight:700;color:var(--terra-deep);background:#f6e2db;padding:2px 7px;border-radius:999px;margin-inline-start:6px}
+.opt-tag{font-size:.72rem;font-weight:700;color:var(--ink-2);background:var(--plaster-2);padding:2px 7px;border-radius:999px;margin-inline-start:6px}
+.consent{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;margin-top:10px;cursor:pointer}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--pine)}
+.consent b{display:block;margin-bottom:4px}
+.consent span{font-size:.92rem;color:var(--ink-2);line-height:1.5}
+.consent.bad{border-color:var(--terra)}
+.review{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:20px;border-top:2px solid var(--ink)}
+.review div{padding:10px 0;border-bottom:1px solid var(--line)}
+.review dt{font-size:.75rem;font-weight:700;color:var(--ink-3)}
+.review dd{margin:2px 0 0;font-weight:600}
+@media (max-width:560px){.review{grid-template-columns:1fr}}
+.via{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:.88rem;color:var(--ink-2)}
+.via .i{color:var(--cobalt)}
+.aside{position:sticky;top:96px;display:flex;flex-direction:column;gap:14px}
+.aside .box{border-radius:var(--r);padding:22px;background:var(--cobalt);color:var(--plaster)}
+.aside .box h3{font-size:1.35rem;font-stretch:88%}
+.aside .box p{font-size:.92rem;color:var(--on-sea);margin-top:8px}
+.aside ul{list-style:none;padding:0;margin:14px 0 0}
+.aside li{display:flex;gap:10px;font-size:.92rem;padding:6px 0}
+.aside .prefill{width:100%}
+.selected-mini{background:#fffdf9;border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.selected-mini h4{font-size:1rem;font-family:var(--body);font-weight:700}
+.selected-mini ol{margin:8px 0 0;padding-inline-start:20px;font-size:.92rem;color:var(--ink-2)}
+@media (max-width:960px){.aside{position:relative;top:0;order:-1}.aside .box ul{display:none}}
+
+/* success + track */
+.success-top{background:var(--pine);color:var(--plaster);padding:clamp(40px,6vw,72px) 0 clamp(28px,4vw,40px)}
+.success-top h1{font-size:clamp(2.4rem,5.6vw,4.6rem);font-stretch:80%}
+.appid{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:.01em;font-variant-numeric:tabular-nums;margin-top:12px;font-stretch:85%}
+.delivered{list-style:none;margin:20px 0 0;padding:0}
+.delivered li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:.98rem}
+.timeline{list-style:none;margin:28px 0 0;padding:0;position:relative}
+.timeline li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:start;padding:0 0 26px}
+.timeline li::before{content:"";position:absolute;inset-inline-start:19px;top:34px;bottom:-2px;width:2px;background:var(--plaster-3)}
+.timeline li:last-child::before{display:none}
+.timeline li.done::before{background:var(--pine)}
+.timeline .dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--plaster-2);color:var(--ink-3);border:2px solid var(--plaster-3)}
+.timeline li.done .dot{background:var(--pine);border-color:var(--pine);color:var(--plaster)}
+.timeline li.cur .dot{background:#fffdf9;border-color:var(--cobalt);color:var(--cobalt);box-shadow:0 0 0 6px rgba(29,78,160,.12)}
+.timeline b{display:block;font-size:1.1rem;margin-top:8px}
+.timeline p{font-size:.9rem;color:var(--ink-2);margin-top:2px}
+.timeline time{font-size:.85rem;color:var(--ink-3);margin-top:10px;white-space:nowrap}
+.track-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(32px,5vw,56px) 96px}
+@media (max-width:860px){.track-grid{grid-template-columns:1fr}}
+.uni-status{border-radius:var(--r);background:#fffdf9;box-shadow:var(--shadow);padding:20px;margin-bottom:14px}
+.uni-status h4{font-size:1.15rem;font-stretch:90%}
+.uni-status .row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.uni-status p{font-size:.9rem;color:var(--ink-2)}
+
+/* ---------- chat ---------- */
+.chat-fab{position:fixed;inset-inline-end:16px;bottom:16px;z-index:45;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--cobalt);color:var(--plaster);font-weight:700;box-shadow:0 16px 34px -14px rgba(15,42,87,.8);transition:transform .3s var(--ease),background-color .3s}
+.chat-fab:hover{background:var(--cobalt-deep);transform:translateY(-2px)}
+.chat-fab .dot{width:8px;height:8px;border-radius:50%;background:#7fd39a}
+@media (max-width:560px){.chat-fab{width:54px;height:54px;padding:0;justify-content:center}.chat-fab>span:last-child,.chat-fab .dot{display:none}}
+video.dead{display:none}
+.chat{position:fixed;inset-inline-end:16px;bottom:16px;z-index:55;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100svh - 32px));background:var(--plaster);border-radius:18px;box-shadow:0 30px 70px -20px rgba(20,32,46,.55),0 2px 8px rgba(20,32,46,.12);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;transform:scale(.96) translateY(12px);opacity:0;pointer-events:none;transition:transform .35s var(--ease),opacity .25s}
+[dir="rtl"] .chat{transform-origin:bottom left}
+.chat.open{transform:none;opacity:1;pointer-events:auto}
+.chat-h{background:var(--cobalt);color:var(--plaster);padding:16px 16px 14px;display:flex;justify-content:space-between;gap:12px}
+.chat-h h3{font-size:1.3rem;font-stretch:88%}
+.chat-h small{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--on-sea);margin-top:4px}
+.chat-x{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--on-sea-line);background:transparent;color:var(--plaster);display:grid;place-items:center;flex:none}
+.chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;font-size:.94rem;line-height:1.5}
+.msg.bot{background:#fffdf9;box-shadow:0 1px 2px rgba(20,32,46,.08);border-start-start-radius:4px}
+.msg.me{align-self:flex-end;background:var(--cobalt);color:var(--plaster);border-start-end-radius:4px}
+.msg .srcs{display:block;margin-top:8px;font-size:.78rem;color:var(--ink-3)}
+.typing{display:inline-flex;gap:4px;padding:14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.chips.row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:12px}
+.chips.row button{white-space:nowrap}
+.chips button{border:1.5px solid var(--line);background:#fffdf9;border-radius:999px;padding:7px 12px;font-size:.84rem;font-weight:600;text-align:start}
+.chips button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.chat-f{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fffdf9}
+.chat-f .input{min-height:44px}
+.chat-f button{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--cobalt);color:var(--plaster);display:grid;place-items:center}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:84px;z-index:70;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--plaster);padding:12px 18px;border-radius:12px;font-size:.92rem;font-weight:600;display:flex;gap:10px;align-items:center;transition:all .35s var(--ease);pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.view{display:none}
+.view.on{display:block}
+.view-enter{animation:viewIn .5s var(--ease) both}
+@keyframes viewIn{from{opacity:0}to{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .city-feature .kb2{opacity:0}
+}
+@media print{.hdr,.chat-fab,.chat,.concept{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<header class="hdr" id="hdr"></header>
+<div class="sheet on-dark" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden></div>
+<main id="main" tabindex="-1">
+  <div class="view" id="v-home"></div>
+  <div class="view" id="v-universities"></div>
+  <div class="view" id="v-uni"></div>
+  <div class="view" id="v-cities"></div>
+  <div class="view" id="v-scholarships"></div>
+  <div class="view" id="v-apply"></div>
+  <div class="view" id="v-track"></div>
+</main>
+<footer class="ftr on-dark" id="ftr"></footer>
+<div class="concept" id="concept" aria-hidden="false"><i></i><span id="concept-t">Concept prototype · demo data</span></div>
+<button class="chat-fab" id="chat-fab" type="button" aria-controls="chat" aria-expanded="false"></button>
+<section class="chat" id="chat" role="dialog" aria-modal="false" aria-labelledby="chat-title"></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 20l-1.5 1.5M15 20l1.5 1.5M9 16l-1 4M15 16l1 4"/><circle cx="9.5" cy="13" r=".6"/><circle cx="14.5" cy="13" r=".6"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 13.5 3 11l1.5-1.5 7 .5 4.5-5c1-1 2.6-1.3 3.3-.6.7.7.4 2.3-.6 3.3l-5 4.5.5 7L12.7 21l-2.5-7.5z"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l11-3v3M16 13.5h.01"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c2 1.7 4 2.5 6 2.5s4-.8 6-2.5v-5M22 9v5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-2.5-6.5L4 12z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 18.5 3.5 21l.5-4A8 8 0 1 1 7.5 19.3"/><path d="M8.5 10.5h7M8.5 14h4.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 10V3M9 6l3-3 3 3"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M3 19 9.5 8l3.5 6 2-3 6 8z"/><path d="m7.8 11 1.7 1.5 1.6-1.3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 9.5V20h12V9.5"/></symbol>
+    <symbol id="i-passport" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16.5h6"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.6 2.2 4.4 5 4.6"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.5 9.5 4.5 2.5-4.5 2.5z"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14.5 21v-7.5h2.8l.4-3.2h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V4a21 21 0 0 0-2.5-.1c-2.5 0-4.1 1.5-4.1 4.3v2.1H8.4v3.2h2.8V21"/></symbol>
+    <symbol id="i-vk" viewBox="0 0 24 24"><path d="M3 7.5h3.2c.6 3.4 2.2 5.6 3.6 6V7.5h3v3.8c1.4-.2 2.9-1.9 3.4-3.8h3c-.5 2.4-2.2 4.2-3.4 5 1.2.6 3.1 2.2 3.8 4.8h-3.3c-.6-1.7-2-3-3.5-3.2v3.2h-.4C7.6 17.3 3.4 13.6 3 7.5z"/></symbol>
+    <symbol id="i-wechat" viewBox="0 0 24 24"><path d="M15.5 9.2C15 6.3 12.2 4 8.8 4 5 4 2 6.7 2 10c0 1.9 1 3.6 2.6 4.7L4 17l2.6-1.4c.7.2 1.4.3 2.2.3"/><path d="M22 14.5c0-2.8-2.7-5-6-5s-6 2.2-6 5 2.7 5 6 5c.7 0 1.3-.1 1.9-.3L20 20.5l-.5-2c1.5-.9 2.5-2.4 2.5-4z"/><path d="M6.5 8.5h.01M11 8.5h.01M14 13.5h.01M18 13.5h.01"/></symbol>
+  </defs>
+</svg>
+<script>
+/* ================= i18n ================= */
+const LANGS=[
+  {code:'en',name:'English',native:'English'},
+  {code:'zh',name:'Chinese',native:'中文'},
+  {code:'ru',name:'Russian',native:'Русский'},
+  {code:'ko',name:'Korean',native:'한국어'},
+  {code:'ar',name:'Arabic',native:'العربية'},
+  {code:'fr',name:'French',native:'Français'}
+];
+const I={
+en:{
+ skip:'Skip to content',concept:'Concept prototype · demo data',
+ 'nav.home':'Home','nav.unis':'Universities','nav.cities':'Cities','nav.scholar':'Scholarships','nav.life':'Student life','nav.events':'Events','nav.apply':'Apply','nav.track':'Track application','nav.menu':'Menu','nav.close':'Close menu','nav.lang':'Language',
+ 'hero.title':'Study in Shandong','hero.sub':'One application to the universities of China’s sea-and-mountain province. Red roofs and blue sea in Qingdao, seventy-two springs in Jinan, Confucius’ hometown in Qufu.',
+ 'hero.pause':'Pause video reel','hero.play':'Play video reel','hero.beat':'Show clip {n}',
+ 'cap.qd':'Qingdao','cap.qd2':'Yellow Sea coastline, aerial','cap.jn':'Jinan','cap.jn2':'Daming Lake, City of Springs','cap.tai':'Mount Tai, Tai’an','cap.tai2':'Stone stairs · stand-in footage','cap.campus':'Campus life','cap.campus2':'Stand-in footage','cap.lantern':'Lantern night','cap.lantern2':'Stand-in footage',
+ 'f.field':'Field of study','f.degree':'Degree','f.city':'City','f.lang':'Taught in','f.any':'Any','f.anyField':'All fields','f.find':'Find programs','f.apply':'Apply once','f.note':'One form reaches every university you choose.',
+ 'fld.marine':'Marine & earth sciences','fld.med':'Medicine & health','fld.eng':'Engineering & computing','fld.sci':'Science & mathematics','fld.biz':'Business & economics','fld.hum':'Chinese language & humanities','fld.soc':'Law & social sciences',
+ 'deg.Bachelor':'Bachelor’s','deg.Master':'Master’s','deg.PhD':'PhD','deg.Language':'Chinese language',
+ 'city.qingdao':'Qingdao','city.jinan':'Jinan','city.weihai':'Weihai',
+ 'lng.English':'English','lng.Chinese':'Chinese',
+ 'sec.why':'Why Shandong','sec.whySub':'Two flagship cities on the Yellow Sea and the Yellow River, and a province of mountains, temples, kites and coastline within a few hours by high-speed rail.',
+ 'sec.unis':'105 universities. Two open first.','sec.unisSub':'105 Shandong universities enrol international students. Ocean University of China and Shandong University take applications through this platform first; the others join the same common application.',
+ 'sec.life':'Student life','sec.lifeSub':'Short films from the people who live here. In production: voices below are synthetic placeholders until the ambassador programme starts in 2027.',
+ 'sec.events':'Culture & events','sec.eventsSub':'Festivals and open days across the province. Dates are indicative; confirm with each organiser.',
+ 'sec.scholar':'Scholarships','sec.scholarSub':'Five ways to fund your degree, from the national government to your own city’s sister-city award. Pick your level to see what fits.',
+ 'sec.friends':'Friends from afar','sec.directory':'Find a program','sec.cities':'Cities',
+ 'more':'Explore','viewUni':'View university','viewCity':'Explore {city}','allUnis':'Browse all programs','seeAll':'See all scholarships',
+ 'live':'Accepting applications','soon':'Joining soon','monthly':'Living cost / month','toBeijing':'to Beijing','toSeoul':'to Seoul',
+ 'dir.search':'Search programs','dir.schol':'Scholarship available','dir.count':'{n} programs','dir.illus':'Program data is illustrative for the demo','dir.empty':'No programs match these filters','dir.emptyHint':'Try another city or language, or clear the filters.','dir.clear':'Clear filters','dir.apply':'Apply','dir.view':'View',
+ 'th.program':'Program','th.uni':'University','th.degree':'Degree','th.lang':'Language','th.dur':'Duration','th.fee':'Tuition RMB/yr','th.deadline':'Deadline',
+ 'yr':'{n} yrs','yr1':'1 yr',
+ 'uni.facts':'Key facts','uni.founded':'Founded','uni.status':'Status','uni.campuses':'Campuses','uni.known':'Known for','uni.city':'City',
+ 'uni.brochure':'2027 Admissions Brochure','uni.tabProg':'Programs','uni.tabReq':'Requirements','uni.tabFees':'Fees & accommodation','uni.tabHow':'How to apply','uni.download':'Download brochure (PDF)','uni.stories':'Student stories','uni.culture':'Cultural activities','uni.campus':'Campus life','uni.apply':'Apply to {uni}',
+ 'cities.title':'Two cities, one province','cities.sub':'Where you will live matters as much as what you study. Costs are indicative ranges.',
+ 'a.title':'Common Application','a.sub':'One application, up to three programs, delivered straight to each university’s international office.','a.prefill':'Demo: prefill applicant',
+ 'a.s1':'About you','a.s2':'Education','a.s3':'Programs','a.s4':'Documents','a.s5':'Consent & review',
+ 'a.name':'Full name (as in passport)','a.email':'Email','a.nat':'Nationality','a.dob':'Date of birth','a.ref':'Referral code (optional)','a.refHint':'From a student ambassador, if one inspired you.',
+ 'a.level':'Degree level','a.inst':'Current or last school / university','a.gpa':'GPA or final grade','a.gpaHint':'For example 3.6/4.0 or 82%','a.eng':'English test','a.score':'Score','a.hsk':'Chinese (HSK)','a.none':'None','a.schol':'I want to be considered for a scholarship','a.scholType':'Scholarship',
+ 'a.choose':'Choose up to 3 programs','a.chosen':'{n} of 3 chosen','a.matchLevel':'Showing {level} programs first.',
+ 'a.docsLead':'Upload what you have now. Missing documents can follow; the universities see what is outstanding.','a.upload':'Upload','a.replace':'Replace','a.uploading':'Uploading…','a.uploaded':'Uploaded','a.req':'Required','a.opt':'If available',
+ 'a.consentLead':'Separate consent for each receiving university','a.consentText':'I consent to Study in Shandong providing my personal information (identity, contact details, education records and uploaded documents, including my passport, which is sensitive personal information) to {uni} for the sole purpose of reviewing my admission, under the Personal Information Protection Law of the PRC. I may withdraw this consent at any time.',
+ 'a.consentPlat':'Platform processing','a.consentPlatText':'I have read the privacy notice and agree that Study in Shandong processes my application in order to deliver it to the universities I choose and to show me its status.',
+ 'a.review':'Review','a.via':'You found us via {src}','a.next':'Continue','a.back':'Back','a.submit':'Submit application','a.submitting':'Delivering…',
+ 'a.aside':'How it works','a.aside1':'Fill in one form, choose up to three programs.','a.aside2':'Each university’s international office receives it within a minute.','a.aside3':'Follow every decision on one tracker.','a.yourPicks':'Your programs',
+ 'e.req':'Enter your {f}.','e.email':'Enter an email like name@example.com.','e.prog':'Choose at least one program to continue.','e.consent':'Tick the consent for each university so we can send your application.','e.max':'You can choose up to 3 programs. Remove one to add another.','e.fix':'Check the highlighted fields.',
+ 'doc.passport':'Passport photo page','doc.transcript':'Academic transcripts','doc.degree':'Highest diploma or degree certificate','doc.notarization':'Notarized copies of diploma and transcripts','doc.police':'Police clearance certificate','doc.physical':'Foreigner Physical Examination Form','doc.language':'Language certificate (IELTS / TOEFL / HSK)','doc.studyPlan':'Study plan or personal statement','doc.recommendation':'Two recommendation letters',
+ 's.title':'Application submitted','s.idLbl':'Your application ID','s.deliv':'Delivered to {uni} international office · email alert sent · {t}','s.console':'Open university console (demo)','s.track':'Track my application','s.next':'What happens next','s.saved':'Saved on this device. Use the ID in any message to a university.',
+ 't.submitted':'Submitted','t.delivered':'Delivered to university','t.review':'Under review','t.decision':'Decision','t.jw202':'JW202','t.visa':'Visa','t.welcome':'Welcome to Shandong',
+ 'td.submitted':'Your common application is complete.','td.delivered':'Each international office has your file and an email alert.','td.review':'Admissions officers screen and rank applications.','td.decision':'Offer, waitlist or decline, from each university.','td.jw202':'Your admission notice and JW202 visa form are issued.','td.visa':'Apply for an X1 study visa at a Chinese embassy.','td.welcome':'Arrive, register and apply for your residence permit within 30 days.',
+ 'tr.title':'Track my application','tr.empty':'No application on this device yet','tr.emptyHint':'Applications you submit on this device appear here, with every status change from each university.','tr.start':'Start an application','tr.per':'By university','tr.status':'Status','tr.updated':'Updated',
+ 'chat.fab':'Ask Shandong','chat.title':'Ask Shandong','chat.label':'AI demo · answers from official sources','chat.ph':'Ask about scholarships, costs, visas…','chat.send':'Send','chat.close':'Close chat','chat.hello':'Hello, I’m Ask Shandong. Pick a question or type your own.','chat.fallback':'I don’t have a checked answer for that yet. In the live service, an advisor from the international office replies within one working day.','chat.src':'Source',
+ 'toast.pdf':'Demo: the 2027 brochure PDF would download here.','toast.prefill':'Demo applicant filled in. Review each step, then submit.','toast.lang':'Language: English','toast.added':'{p} added to your application.',
+ 'ftr.tag':'The official gateway to study in Shandong, in concept. One application, every university, every step tracked.','ftr.explore':'Explore','ftr.help':'Help','ftr.follow':'Follow #StudyInShandong','ftr.privacy':'Privacy notice','ftr.contact':'Contact an international office','ftr.creditsLbl':'Media credits',
+ 'friends.quote':'“Is it not a joy to have friends come from afar?”','friends.cite':'Confucius, Analects 1.1. Confucius was born in Qufu, Shandong.','friends.body':'Film fifteen seconds: say the line in Chinese, then in your own language, then cut to your favourite place in Shandong. One hundred languages, one Shandong.','friends.series':'Series in production','friends.cta':'Join #FriendsFromAfar','friends.amb':'Shandong Global Student Ambassadors: recruiting 100 students from 40+ countries in 2027.',
+ 'syn':'Synthetic voice · demo','illustrative':'Illustrative','planned':'Planned','indicative':'Indicative',
+ 'sch.level':'Your level','sch.sister':'My city is a Shandong sister city','sch.match':'{n} match','sch.covers':'Covers','sch.how':'How to apply','sch.all':'All levels'
+},
+zh:{
+ skip:'跳到正文',concept:'概念原型 · 演示数据',
+ 'nav.home':'首页','nav.unis':'高校','nav.cities':'城市','nav.scholar':'奖学金','nav.life':'学生风采','nav.events':'文化活动','nav.apply':'申请','nav.track':'申请进度','nav.menu':'菜单','nav.close':'关闭菜单','nav.lang':'语言',
+ 'hero.title':'Study in Shandong','hero.sub':'一次申请，直达山海之省的各所高校。青岛的红瓦碧海，济南的七十二名泉，曲阜的孔子故里。',
+ 'hero.pause':'暂停视频','hero.play':'播放视频','hero.beat':'第 {n} 段',
+ 'cap.qd':'青岛','cap.qd2':'黄海海岸 · 航拍','cap.jn':'济南','cap.jn2':'大明湖 · 泉城','cap.tai':'泰山 · 泰安','cap.tai2':'石阶 · 示意素材','cap.campus':'校园生活','cap.campus2':'示意素材','cap.lantern':'灯会之夜','cap.lantern2':'示意素材',
+ 'f.field':'专业领域','f.degree':'学历层次','f.city':'城市','f.lang':'授课语言','f.any':'不限','f.anyField':'全部领域','f.find':'查找项目','f.apply':'一次申请','f.note':'一份申请表，送达你选择的每一所大学。',
+ 'fld.marine':'海洋与地球科学','fld.med':'医学与健康','fld.eng':'工程与计算机','fld.sci':'理学与数学','fld.biz':'经济与管理','fld.hum':'汉语与人文','fld.soc':'法学与社会科学',
+ 'deg.Bachelor':'本科','deg.Master':'硕士','deg.PhD':'博士','deg.Language':'汉语进修',
+ 'city.qingdao':'青岛','city.jinan':'济南','city.weihai':'威海',
+ 'lng.English':'英语','lng.Chinese':'汉语',
+ 'sec.why':'为什么选择山东','sec.whySub':'黄海之滨与黄河之畔的两座旗舰城市；高铁几小时内，还有名山、圣地、风筝与海岸线。',
+ 'sec.unis':'105 所高校，两所率先开放','sec.unisSub':'山东共有 105 所高校招收国际学生。中国海洋大学与山东大学率先通过本平台受理申请，其他高校将陆续接入同一份通用申请。',
+ 'sec.life':'学生风采','sec.lifeSub':'来自在这里生活的人的短片。制作中：以下学生口述为合成示意内容，2027 年留学生大使计划启动后替换为真实内容。',
+ 'sec.events':'文化活动','sec.eventsSub':'全省的节庆与开放日。日期为参考，请以主办方公布为准。',
+ 'sec.scholar':'奖学金','sec.scholarSub':'从中国政府奖学金到你家乡友城的专项奖学金，五种资助方式。选择学历层次，看看哪些适合你。',
+ 'sec.friends':'有朋自远方来','sec.directory':'查找项目','sec.cities':'城市',
+ 'more':'了解更多','viewUni':'查看大学','viewCity':'探索{city}','allUnis':'浏览全部项目','seeAll':'查看全部奖学金',
+ 'live':'正在受理申请','soon':'即将加入','monthly':'每月生活费','toBeijing':'至北京','toSeoul':'至首尔',
+ 'dir.search':'搜索项目','dir.schol':'可申请奖学金','dir.count':'共 {n} 个项目','dir.illus':'项目数据为演示用示意数据','dir.empty':'没有符合条件的项目','dir.emptyHint':'换个城市或授课语言试试，或清除筛选条件。','dir.clear':'清除筛选','dir.apply':'申请','dir.view':'查看',
+ 'th.program':'项目','th.uni':'大学','th.degree':'学历','th.lang':'语言','th.dur':'学制','th.fee':'学费 元/年','th.deadline':'截止日期',
+ 'yr':'{n} 年','yr1':'1 年',
+ 'uni.facts':'基本信息','uni.founded':'创建','uni.status':'类别','uni.campuses':'校区','uni.known':'优势学科','uni.city':'城市',
+ 'uni.brochure':'2027 年招生简章','uni.tabProg':'招生项目','uni.tabReq':'申请条件','uni.tabFees':'费用与住宿','uni.tabHow':'申请流程','uni.download':'下载招生简章（PDF）','uni.stories':'学生风采','uni.culture':'文化活动','uni.campus':'校园生活','uni.apply':'申请{uni}',
+ 'cities.title':'两座城市，一个省份','cities.sub':'在哪里生活，和学什么一样重要。费用为参考区间。',
+ 'a.title':'通用申请','a.sub':'一份申请，最多三个项目，直接送达每所大学的国际学生办公室。','a.prefill':'演示：一键填写',
+ 'a.s1':'个人信息','a.s2':'教育背景','a.s3':'选择项目','a.s4':'申请材料','a.s5':'授权与确认',
+ 'a.name':'姓名（与护照一致）','a.email':'电子邮箱','a.nat':'国籍','a.dob':'出生日期','a.ref':'推荐码（选填）','a.refHint':'如果是某位留学生大使推荐了你。',
+ 'a.level':'申请层次','a.inst':'当前或最后就读学校','a.gpa':'平均绩点或毕业成绩','a.gpaHint':'例如 3.6/4.0 或 82%','a.eng':'英语考试','a.score':'分数','a.hsk':'汉语水平（HSK）','a.none':'无','a.schol':'我希望同时申请奖学金','a.scholType':'奖学金类型',
+ 'a.choose':'最多选择 3 个项目','a.chosen':'已选 {n}/3','a.matchLevel':'优先显示{level}项目。',
+ 'a.docsLead':'先上传现有材料，缺少的可以稍后补交；大学可以看到待补材料。','a.upload':'上传','a.replace':'替换','a.uploading':'上传中…','a.uploaded':'已上传','a.req':'必需','a.opt':'如有',
+ 'a.consentLead':'分别授权每所接收大学','a.consentText':'我同意“留学山东”依据《中华人民共和国个人信息保护法》，将我的个人信息（身份信息、联系方式、教育经历及上传材料，其中护照属于敏感个人信息）提供给{uni}，仅用于入学审核。我可以随时撤回本授权。',
+ 'a.consentPlat':'平台处理','a.consentPlatText':'我已阅读隐私政策，同意“留学山东”为向我所选大学递交申请并向我展示进度而处理我的申请信息。',
+ 'a.review':'核对信息','a.via':'你通过 {src} 找到我们','a.next':'继续','a.back':'返回','a.submit':'提交申请','a.submitting':'正在递交…',
+ 'a.aside':'流程说明','a.aside1':'填写一份申请表，最多选择三个项目。','a.aside2':'各大学国际学生办公室一分钟内收到。','a.aside3':'在一个页面跟踪所有大学的决定。','a.yourPicks':'已选项目',
+ 'e.req':'请填写{f}。','e.email':'请输入有效邮箱，例如 name@example.com。','e.prog':'请至少选择一个项目。','e.consent':'请勾选对每所大学的授权，以便递交你的申请。','e.max':'最多选择 3 个项目，请先移除一个。','e.fix':'请检查标出的字段。',
+ 'doc.passport':'护照信息页','doc.transcript':'成绩单','doc.degree':'最高学历或学位证书','doc.notarization':'学历证书与成绩单公证件','doc.police':'无犯罪记录证明','doc.physical':'外国人体格检查记录','doc.language':'语言成绩证明（雅思/托福/HSK）','doc.studyPlan':'学习计划或个人陈述','doc.recommendation':'两封推荐信',
+ 's.title':'申请已提交','s.idLbl':'你的申请编号','s.deliv':'已送达{uni}国际学生办公室 · 已发送邮件提醒 · {t}','s.console':'打开大学后台（演示）','s.track':'查看申请进度','s.next':'接下来','s.saved':'已保存在本设备。联系大学时请注明此编号。',
+ 't.submitted':'已提交','t.delivered':'已送达大学','t.review':'审核中','t.decision':'录取结果','t.jw202':'JW202 表','t.visa':'签证','t.welcome':'欢迎来到山东',
+ 'td.submitted':'你的通用申请已完成。','td.delivered':'各国际学生办公室已收到材料和邮件提醒。','td.review':'招生老师审核并排序申请。','td.decision':'各大学给出录取、候补或不录取结果。','td.jw202':'签发录取通知书和 JW202 签证申请表。','td.visa':'在中国使领馆申请 X1 学习签证。','td.welcome':'抵达报到，并在 30 日内办理居留许可。',
+ 'tr.title':'申请进度','tr.empty':'本设备上还没有申请','tr.emptyHint':'你在本设备提交的申请会显示在这里，包括各大学的每次状态更新。','tr.start':'开始申请','tr.per':'各大学进度','tr.status':'状态','tr.updated':'更新时间',
+ 'chat.fab':'问问山东','chat.title':'问问山东','chat.label':'AI 演示 · 答案来自官方信息','chat.ph':'问问奖学金、费用、签证…','chat.send':'发送','chat.close':'关闭对话','chat.hello':'你好，我是“问问山东”。选择一个问题，或直接输入。','chat.fallback':'这个问题我还没有核实过的答案。正式服务中，国际学生办公室的老师会在一个工作日内回复。','chat.src':'来源',
+ 'toast.pdf':'演示：此处将下载 2027 年招生简章 PDF。','toast.prefill':'已填入演示申请人。请逐步核对后提交。','toast.lang':'语言：中文','toast.added':'已将{p}加入申请。',
+ 'ftr.tag':'“留学山东”官方门户概念版。一次申请，所有高校，每一步都可追踪。','ftr.explore':'浏览','ftr.help':'帮助','ftr.follow':'关注 #留学山东','ftr.privacy':'隐私政策','ftr.contact':'联系国际学生办公室','ftr.creditsLbl':'图片与视频来源',
+ 'friends.quote':'“有朋自远方来，不亦乐乎？”','friends.cite':'《论语·学而》。孔子生于山东曲阜。','friends.body':'拍一段 15 秒视频：先用中文说这句话，再用你的母语说一遍，然后切到你最喜欢的山东一角。一百种语言，一个山东。','friends.series':'制作中的系列','friends.cta':'参加 #有朋自远方来','friends.amb':'山东国际学生大使计划：2027 年招募来自 40 多个国家的 100 名学生。',
+ 'syn':'合成示意 · 演示','illustrative':'示意数据','planned':'计划中','indicative':'参考',
+ 'sch.level':'你的层次','sch.sister':'我的城市是山东的友好城市','sch.match':'{n} 项符合','sch.covers':'资助内容','sch.how':'申请方式','sch.all':'所有层次'
+},
+ru:{
+ skip:'К содержанию',concept:'Концепт-прототип · демо-данные',
+ 'nav.home':'Главная','nav.unis':'Университеты','nav.cities':'Города','nav.scholar':'Стипендии','nav.life':'Студенческая жизнь','nav.events':'События','nav.apply':'Подать заявку','nav.track':'Статус заявки','nav.menu':'Меню','nav.close':'Закрыть меню','nav.lang':'Язык',
+ 'hero.sub':'Одна заявка во все университеты провинции моря и гор. Красные крыши и синее море Циндао, семьдесят два источника Цзинаня, родина Конфуция в Цюйфу.',
+ 'hero.pause':'Пауза','hero.play':'Воспроизвести',
+ 'cap.qd':'Циндао','cap.qd2':'Побережье Жёлтого моря','cap.jn':'Цзинань','cap.jn2':'Озеро Даминху, город источников','cap.tai':'Тайшань, Тайань','cap.tai2':'Каменные ступени · иллюстративное видео','cap.campus':'Жизнь в кампусе','cap.campus2':'Иллюстративное видео','cap.lantern':'Ночь фонарей','cap.lantern2':'Иллюстративное видео',
+ 'f.field':'Направление','f.degree':'Уровень','f.city':'Город','f.lang':'Язык обучения','f.any':'Любой','f.anyField':'Все направления','f.find':'Найти программы','f.apply':'Одна заявка','f.note':'Одна форма для всех выбранных университетов.',
+ 'fld.marine':'Морские науки и науки о Земле','fld.med':'Медицина','fld.eng':'Инженерия и ИТ','fld.sci':'Естественные науки и математика','fld.biz':'Экономика и бизнес','fld.hum':'Китайский язык и гуманитарные науки','fld.soc':'Право и общественные науки',
+ 'deg.Bachelor':'Бакалавриат','deg.Master':'Магистратура','deg.PhD':'Аспирантура (PhD)','deg.Language':'Китайский язык',
+ 'city.qingdao':'Циндао','city.jinan':'Цзинань','city.weihai':'Вэйхай','lng.English':'Английский','lng.Chinese':'Китайский',
+ 'sec.why':'Почему Шаньдун','sec.unis':'105 университетов. Первые два уже открыты.','sec.life':'Студенческая жизнь','sec.events':'Культура и события','sec.scholar':'Стипендии','sec.friends':'Друзья издалека','sec.directory':'Найти программу','sec.cities':'Города','cities.title':'Два города, одна провинция',
+ 'a.title':'Единая заявка','a.sub':'Одна заявка, до трёх программ, сразу в международный отдел каждого университета.','a.prefill':'Демо: заполнить',
+ 'a.s1':'О вас','a.s2':'Образование','a.s3':'Программы','a.s4':'Документы','a.s5':'Согласие и проверка',
+ 'a.name':'Полное имя (как в паспорте)','a.email':'Эл. почта','a.nat':'Гражданство','a.dob':'Дата рождения','a.ref':'Код рекомендации (необязательно)','a.refHint':'Если вас вдохновил студент-амбассадор.',
+ 'a.level':'Уровень обучения','a.inst':'Текущее или последнее учебное заведение','a.gpa':'Средний балл','a.gpaHint':'Например, 3.6/4.0 или 82%','a.eng':'Тест по английскому','a.score':'Балл','a.hsk':'Китайский (HSK)','a.none':'Нет','a.schol':'Хочу участвовать в конкурсе на стипендию','a.scholType':'Стипендия',
+ 'a.choose':'Выберите до 3 программ','a.chosen':'Выбрано {n} из 3','a.matchLevel':'Сначала программы уровня «{level}».',
+ 'a.docsLead':'Загрузите то, что есть сейчас. Остальное можно добавить позже.','a.upload':'Загрузить','a.replace':'Заменить','a.uploading':'Загрузка…','a.uploaded':'Загружено','a.req':'Обязательно','a.opt':'При наличии',
+ 'a.consentLead':'Отдельное согласие для каждого университета','a.consentText':'Я даю согласие Study in Shandong передать мои персональные данные (личность, контакты, сведения об образовании и загруженные документы, включая паспорт как чувствительные данные) в {uni} исключительно для рассмотрения моего поступления в соответствии с Законом КНР о защите персональной информации. Я могу отозвать согласие в любой момент.',
+ 'a.consentPlat':'Обработка платформой','a.consentPlatText':'Я прочитал(а) уведомление о конфиденциальности и согласен(на), что Study in Shandong обрабатывает мою заявку, чтобы доставить её в выбранные университеты и показывать её статус.',
+ 'a.review':'Проверка','a.via':'Вы нашли нас через {src}','a.next':'Далее','a.back':'Назад','a.submit':'Отправить заявку','a.submitting':'Отправка…',
+ 'a.aside':'Как это работает','a.aside1':'Одна форма, до трёх программ.','a.aside2':'Международный отдел каждого университета получает её за минуту.','a.aside3':'Все решения — в одном трекере.','a.yourPicks':'Ваши программы',
+ 'e.req':'Укажите: {f}.','e.email':'Введите адрес вида name@example.com.','e.prog':'Выберите хотя бы одну программу.','e.consent':'Отметьте согласие для каждого университета, чтобы отправить заявку.','e.max':'Можно выбрать не более 3 программ.','e.fix':'Проверьте выделенные поля.',
+ 'doc.passport':'Страница паспорта с фото','doc.transcript':'Выписка оценок','doc.degree':'Диплом или аттестат','doc.notarization':'Нотариальные копии документов','doc.police':'Справка об отсутствии судимости','doc.physical':'Форма медосмотра для иностранцев','doc.language':'Языковой сертификат (IELTS / TOEFL / HSK)','doc.studyPlan':'Учебный план / мотивационное письмо','doc.recommendation':'Два рекомендательных письма',
+ 's.title':'Заявка отправлена','s.idLbl':'Номер вашей заявки','s.deliv':'Доставлено в международный отдел {uni} · уведомление по почте отправлено · {t}','s.console':'Открыть консоль университета (демо)','s.track':'Отслеживать заявку',
+ 't.submitted':'Отправлена','t.delivered':'Доставлена в университет','t.review':'На рассмотрении','t.decision':'Решение','t.jw202':'JW202','t.visa':'Виза','t.welcome':'Добро пожаловать в Шаньдун',
+ 'tr.title':'Статус заявки','tr.empty':'На этом устройстве заявок пока нет','tr.start':'Начать заявку',
+ 'chat.fab':'Спросите Шаньдун','chat.title':'Спросите Шаньдун','chat.label':'ИИ-демо · ответы из официальных источников','chat.ph':'Стипендии, расходы, визы…','chat.send':'Отправить','chat.close':'Закрыть','chat.hello':'Здравствуйте! Выберите вопрос или напишите свой.','chat.fallback':'Проверенного ответа пока нет. В рабочей версии сотрудник международного отдела ответит в течение рабочего дня.','chat.src':'Источник',
+ 'toast.prefill':'Демо-абитуриент заполнен. Проверьте шаги и отправьте.','toast.lang':'Язык: русский'
+},
+ko:{
+ skip:'본문으로 건너뛰기',concept:'콘셉트 프로토타입 · 데모 데이터',
+ 'nav.home':'홈','nav.unis':'대학','nav.cities':'도시','nav.scholar':'장학금','nav.life':'학생 생활','nav.events':'행사','nav.apply':'지원하기','nav.track':'지원 현황','nav.menu':'메뉴','nav.close':'메뉴 닫기','nav.lang':'언어',
+ 'hero.sub':'바다와 산의 성, 산둥의 대학에 한 번에 지원하세요. 칭다오의 붉은 지붕과 푸른 바다, 지난의 72개 샘, 공자의 고향 취푸.',
+ 'hero.pause':'영상 일시정지','hero.play':'영상 재생',
+ 'cap.qd':'칭다오','cap.qd2':'황해 해안 항공 촬영','cap.jn':'지난','cap.jn2':'다밍호 · 샘의 도시','cap.tai':'타이산, 타이안','cap.tai2':'돌계단 · 대체 영상','cap.campus':'캠퍼스 생활','cap.campus2':'대체 영상','cap.lantern':'등불 축제의 밤','cap.lantern2':'대체 영상',
+ 'f.field':'전공 분야','f.degree':'학위 과정','f.city':'도시','f.lang':'수업 언어','f.any':'전체','f.anyField':'모든 분야','f.find':'프로그램 찾기','f.apply':'한 번에 지원','f.note':'하나의 지원서가 선택한 모든 대학에 전달됩니다.',
+ 'fld.marine':'해양·지구과학','fld.med':'의학·보건','fld.eng':'공학·컴퓨터','fld.sci':'자연과학·수학','fld.biz':'경영·경제','fld.hum':'중국어·인문학','fld.soc':'법학·사회과학',
+ 'deg.Bachelor':'학사','deg.Master':'석사','deg.PhD':'박사','deg.Language':'중국어 연수',
+ 'city.qingdao':'칭다오','city.jinan':'지난','city.weihai':'웨이하이','lng.English':'영어','lng.Chinese':'중국어',
+ 'sec.why':'왜 산둥인가','sec.unis':'105개 대학, 먼저 두 곳이 열립니다','sec.life':'학생 생활','sec.events':'문화와 행사','sec.scholar':'장학금','sec.friends':'멀리서 온 친구','sec.directory':'프로그램 찾기','sec.cities':'도시','cities.title':'두 도시, 하나의 성',
+ 'a.title':'공통 지원서','a.sub':'하나의 지원서로 최대 3개 프로그램에 지원하고, 각 대학 국제처로 바로 전달됩니다.','a.prefill':'데모: 자동 입력',
+ 'a.s1':'기본 정보','a.s2':'학력','a.s3':'프로그램','a.s4':'서류','a.s5':'동의 및 확인',
+ 'a.name':'이름 (여권과 동일)','a.email':'이메일','a.nat':'국적','a.dob':'생년월일','a.ref':'추천 코드 (선택)','a.refHint':'학생 홍보대사의 추천을 받았다면 입력하세요.',
+ 'a.level':'지원 과정','a.inst':'현재 또는 최종 학교','a.gpa':'평점','a.gpaHint':'예: 3.6/4.0 또는 82%','a.eng':'영어 시험','a.score':'점수','a.hsk':'중국어 (HSK)','a.none':'없음','a.schol':'장학금 심사도 받고 싶습니다','a.scholType':'장학금',
+ 'a.choose':'최대 3개 프로그램 선택','a.chosen':'{n}/3 선택됨','a.matchLevel':'{level} 프로그램을 먼저 보여 드립니다.',
+ 'a.docsLead':'지금 있는 서류부터 올리세요. 나머지는 나중에 제출할 수 있습니다.','a.upload':'업로드','a.replace':'교체','a.uploading':'업로드 중…','a.uploaded':'업로드 완료','a.req':'필수','a.opt':'해당 시',
+ 'a.consentLead':'각 대학별 개별 동의','a.consentText':'본인은 중화인민공화국 개인정보보호법에 따라 Study in Shandong이 본인의 개인정보(신원, 연락처, 학력 및 업로드 서류, 민감정보인 여권 포함)를 입학 심사 목적으로만 {uni}에 제공하는 것에 동의합니다. 언제든지 동의를 철회할 수 있습니다.',
+ 'a.consentPlat':'플랫폼 처리','a.consentPlatText':'개인정보 처리방침을 읽었으며, Study in Shandong이 지원서를 선택한 대학에 전달하고 진행 상황을 보여 주기 위해 처리하는 것에 동의합니다.',
+ 'a.review':'확인','a.via':'{src}을(를) 통해 방문하셨습니다','a.next':'계속','a.back':'이전','a.submit':'지원서 제출','a.submitting':'전송 중…',
+ 'a.aside':'진행 방식','a.aside1':'하나의 지원서, 최대 세 개의 프로그램.','a.aside2':'각 대학 국제처가 1분 안에 받습니다.','a.aside3':'모든 결과를 한 화면에서 확인합니다.','a.yourPicks':'선택한 프로그램',
+ 'e.req':'{f}을(를) 입력하세요.','e.email':'name@example.com 형식으로 입력하세요.','e.prog':'프로그램을 하나 이상 선택하세요.','e.consent':'지원서를 보내려면 대학별 동의에 체크하세요.','e.max':'최대 3개까지 선택할 수 있습니다.','e.fix':'표시된 항목을 확인하세요.',
+ 'doc.passport':'여권 사진면','doc.transcript':'성적증명서','doc.degree':'최종 학위·졸업 증명서','doc.notarization':'공증 사본','doc.police':'범죄경력 증명서','doc.physical':'외국인 신체검사표','doc.language':'어학 성적 (IELTS / TOEFL / HSK)','doc.studyPlan':'학업 계획서','doc.recommendation':'추천서 2부',
+ 's.title':'지원서가 제출되었습니다','s.idLbl':'지원 번호','s.deliv':'{uni} 국제처에 전달됨 · 이메일 알림 발송 · {t}','s.console':'대학 콘솔 열기 (데모)','s.track':'지원 현황 보기',
+ 't.submitted':'제출','t.delivered':'대학에 전달','t.review':'심사 중','t.decision':'결과','t.jw202':'JW202','t.visa':'비자','t.welcome':'산둥에 오신 것을 환영합니다',
+ 'tr.title':'지원 현황','tr.empty':'이 기기에는 아직 지원서가 없습니다','tr.start':'지원 시작하기',
+ 'chat.fab':'산둥에 물어보세요','chat.title':'산둥에 물어보세요','chat.label':'AI 데모 · 공식 자료 기반 답변','chat.ph':'장학금, 비용, 비자 등…','chat.send':'보내기','chat.close':'닫기','chat.hello':'안녕하세요! 질문을 고르거나 직접 입력하세요.','chat.fallback':'아직 확인된 답변이 없습니다. 실제 서비스에서는 국제처 담당자가 1영업일 안에 답변합니다.','chat.src':'출처',
+ 'toast.prefill':'데모 지원자가 입력되었습니다. 확인 후 제출하세요.','toast.lang':'언어: 한국어'
+},
+ar:{
+ skip:'انتقل إلى المحتوى',concept:'نموذج أولي للفكرة · بيانات تجريبية',
+ 'nav.home':'الرئيسية','nav.unis':'الجامعات','nav.cities':'المدن','nav.scholar':'المنح','nav.life':'حياة الطلاب','nav.events':'الفعاليات','nav.apply':'قدّم الآن','nav.track':'تتبّع الطلب','nav.menu':'القائمة','nav.close':'إغلاق القائمة','nav.lang':'اللغة',
+ 'hero.sub':'طلب واحد إلى جامعات مقاطعة البحر والجبل في الصين. أسطح حمراء وبحر أزرق في تشينغداو، واثنان وسبعون ينبوعًا في جينان، وموطن كونفوشيوس في تشيوفو.',
+ 'hero.pause':'إيقاف الفيديو مؤقتًا','hero.play':'تشغيل الفيديو',
+ 'cap.qd':'تشينغداو','cap.qd2':'ساحل البحر الأصفر من الجو','cap.jn':'جينان','cap.jn2':'بحيرة دامينغ، مدينة الينابيع','cap.tai':'جبل تاي، تاي آن','cap.tai2':'درجات حجرية · لقطات بديلة','cap.campus':'الحياة الجامعية','cap.campus2':'لقطات بديلة','cap.lantern':'ليلة الفوانيس','cap.lantern2':'لقطات بديلة',
+ 'f.field':'مجال الدراسة','f.degree':'الدرجة','f.city':'المدينة','f.lang':'لغة التدريس','f.any':'الكل','f.anyField':'كل المجالات','f.find':'ابحث عن البرامج','f.apply':'قدّم مرة واحدة','f.note':'نموذج واحد يصل إلى كل جامعة تختارها.',
+ 'fld.marine':'علوم البحار والأرض','fld.med':'الطب والصحة','fld.eng':'الهندسة والحوسبة','fld.sci':'العلوم والرياضيات','fld.biz':'الأعمال والاقتصاد','fld.hum':'اللغة الصينية والإنسانيات','fld.soc':'القانون والعلوم الاجتماعية',
+ 'deg.Bachelor':'بكالوريوس','deg.Master':'ماجستير','deg.PhD':'دكتوراه','deg.Language':'اللغة الصينية',
+ 'city.qingdao':'تشينغداو','city.jinan':'جينان','city.weihai':'ويهاي','lng.English':'الإنجليزية','lng.Chinese':'الصينية',
+ 'sec.why':'لماذا شاندونغ','sec.unis':'105 جامعات. اثنتان تفتحان أولًا.','sec.life':'حياة الطلاب','sec.events':'الثقافة والفعاليات','sec.scholar':'المنح الدراسية','sec.friends':'أصدقاء من بعيد','sec.directory':'ابحث عن برنامج','sec.cities':'المدن','cities.title':'مدينتان، مقاطعة واحدة',
+ 'a.title':'الطلب الموحّد','a.sub':'طلب واحد، حتى ثلاثة برامج، يصل مباشرة إلى المكتب الدولي في كل جامعة.','a.prefill':'تجربة: تعبئة تلقائية',
+ 'a.s1':'معلوماتك','a.s2':'التعليم','a.s3':'البرامج','a.s4':'المستندات','a.s5':'الموافقة والمراجعة',
+ 'a.name':'الاسم الكامل (كما في جواز السفر)','a.email':'البريد الإلكتروني','a.nat':'الجنسية','a.dob':'تاريخ الميلاد','a.ref':'رمز الإحالة (اختياري)','a.refHint':'إذا ألهمك أحد سفراء الطلاب.',
+ 'a.level':'المستوى الدراسي','a.inst':'المدرسة أو الجامعة الحالية أو الأخيرة','a.gpa':'المعدل','a.gpaHint':'مثال: 3.6/4.0 أو 82%','a.eng':'اختبار اللغة الإنجليزية','a.score':'الدرجة','a.hsk':'الصينية (HSK)','a.none':'لا يوجد','a.schol':'أرغب في التقدّم لمنحة دراسية','a.scholType':'المنحة',
+ 'a.choose':'اختر حتى 3 برامج','a.chosen':'تم اختيار {n} من 3','a.matchLevel':'نعرض برامج {level} أولًا.',
+ 'a.docsLead':'ارفع ما لديك الآن، ويمكن إرسال الباقي لاحقًا.','a.upload':'رفع','a.replace':'استبدال','a.uploading':'جارٍ الرفع…','a.uploaded':'تم الرفع','a.req':'مطلوب','a.opt':'إن وُجد',
+ 'a.consentLead':'موافقة منفصلة لكل جامعة مستلِمة','a.consentText':'أوافق على أن تقدّم منصة Study in Shandong معلوماتي الشخصية (الهوية وبيانات الاتصال والسجل الدراسي والمستندات المرفوعة، بما فيها جواز السفر بوصفه معلومات حساسة) إلى {uni} لغرض مراجعة القبول فقط، وفقًا لقانون حماية المعلومات الشخصية في جمهورية الصين الشعبية. يمكنني سحب هذه الموافقة في أي وقت.',
+ 'a.consentPlat':'معالجة المنصة','a.consentPlatText':'قرأت إشعار الخصوصية وأوافق على أن تعالج المنصة طلبي لإيصاله إلى الجامعات التي أختارها وعرض حالته لي.',
+ 'a.review':'المراجعة','a.via':'وصلت إلينا عبر {src}','a.next':'متابعة','a.back':'رجوع','a.submit':'إرسال الطلب','a.submitting':'جارٍ الإرسال…',
+ 'a.aside':'كيف يعمل','a.aside1':'نموذج واحد وحتى ثلاثة برامج.','a.aside2':'يستلمه المكتب الدولي في كل جامعة خلال دقيقة.','a.aside3':'تابع كل القرارات في صفحة واحدة.','a.yourPicks':'برامجك',
+ 'e.req':'أدخل {f}.','e.email':'أدخل بريدًا مثل name@example.com.','e.prog':'اختر برنامجًا واحدًا على الأقل.','e.consent':'ضع علامة الموافقة لكل جامعة لنرسل طلبك.','e.max':'يمكنك اختيار 3 برامج كحد أقصى.','e.fix':'تحقق من الحقول المحددة.',
+ 'doc.passport':'صفحة الصورة في جواز السفر','doc.transcript':'كشوف الدرجات','doc.degree':'شهادة أعلى مؤهل','doc.notarization':'نسخ موثّقة','doc.police':'شهادة حسن السيرة والسلوك','doc.physical':'استمارة الفحص الطبي للأجانب','doc.language':'شهادة لغة (IELTS / TOEFL / HSK)','doc.studyPlan':'خطة الدراسة أو البيان الشخصي','doc.recommendation':'خطابا توصية',
+ 's.title':'تم إرسال الطلب','s.idLbl':'رقم طلبك','s.deliv':'تم التسليم إلى المكتب الدولي في {uni} · أُرسل تنبيه بالبريد · {t}','s.console':'افتح لوحة الجامعة (تجريبي)','s.track':'تتبّع طلبي',
+ 't.submitted':'أُرسل','t.delivered':'وصل إلى الجامعة','t.review':'قيد المراجعة','t.decision':'القرار','t.jw202':'JW202','t.visa':'التأشيرة','t.welcome':'مرحبًا بك في شاندونغ',
+ 'tr.title':'تتبّع طلبي','tr.empty':'لا يوجد طلب على هذا الجهاز بعد','tr.start':'ابدأ طلبًا',
+ 'chat.fab':'اسأل شاندونغ','chat.title':'اسأل شاندونغ','chat.label':'عرض تجريبي للذكاء الاصطناعي · إجابات من مصادر رسمية','chat.ph':'اسأل عن المنح والتكاليف والتأشيرات…','chat.send':'إرسال','chat.close':'إغلاق','chat.hello':'مرحبًا! اختر سؤالًا أو اكتب سؤالك.','chat.fallback':'لا توجد إجابة موثّقة بعد. في الخدمة الفعلية يرد مستشار من المكتب الدولي خلال يوم عمل.','chat.src':'المصدر',
+ 'toast.prefill':'تمت تعبئة متقدّم تجريبي. راجع الخطوات ثم أرسل.','toast.lang':'اللغة: العربية'
+},
+fr:{
+ skip:'Aller au contenu',concept:'Prototype de concept · données de démo',
+ 'nav.home':'Accueil','nav.unis':'Universités','nav.cities':'Villes','nav.scholar':'Bourses','nav.life':'Vie étudiante','nav.events':'Événements','nav.apply':'Candidater','nav.track':'Suivre ma candidature','nav.menu':'Menu','nav.close':'Fermer le menu','nav.lang':'Langue',
+ 'hero.sub':'Une seule candidature pour les universités de la province de la mer et des montagnes. Toits rouges et mer bleue à Qingdao, soixante-douze sources à Jinan, la ville natale de Confucius à Qufu.',
+ 'hero.pause':'Mettre la vidéo en pause','hero.play':'Lire la vidéo',
+ 'cap.qd':'Qingdao','cap.qd2':'Côte de la mer Jaune, vue aérienne','cap.jn':'Jinan','cap.jn2':'Lac Daming, la ville des sources','cap.tai':'Mont Tai, Tai’an','cap.tai2':'Escaliers de pierre · images d’illustration','cap.campus':'Vie de campus','cap.campus2':'Images d’illustration','cap.lantern':'Nuit des lanternes','cap.lantern2':'Images d’illustration',
+ 'f.field':'Domaine','f.degree':'Diplôme','f.city':'Ville','f.lang':'Langue d’enseignement','f.any':'Tous','f.anyField':'Tous les domaines','f.find':'Trouver des programmes','f.apply':'Candidater une fois','f.note':'Un seul formulaire pour toutes les universités choisies.',
+ 'fld.marine':'Sciences de la mer et de la Terre','fld.med':'Médecine et santé','fld.eng':'Ingénierie et informatique','fld.sci':'Sciences et mathématiques','fld.biz':'Commerce et économie','fld.hum':'Langue chinoise et lettres','fld.soc':'Droit et sciences sociales',
+ 'deg.Bachelor':'Licence','deg.Master':'Master','deg.PhD':'Doctorat','deg.Language':'Langue chinoise',
+ 'city.qingdao':'Qingdao','city.jinan':'Jinan','city.weihai':'Weihai','lng.English':'Anglais','lng.Chinese':'Chinois',
+ 'sec.why':'Pourquoi le Shandong','sec.unis':'105 universités. Deux ouvrent en premier.','sec.life':'Vie étudiante','sec.events':'Culture et événements','sec.scholar':'Bourses','sec.friends':'Des amis venus de loin','sec.directory':'Trouver un programme','sec.cities':'Villes','cities.title':'Deux villes, une province',
+ 'a.title':'Candidature commune','a.sub':'Une candidature, jusqu’à trois programmes, transmise directement au bureau international de chaque université.','a.prefill':'Démo : pré-remplir',
+ 'a.s1':'Vous','a.s2':'Études','a.s3':'Programmes','a.s4':'Documents','a.s5':'Consentement et vérification',
+ 'a.name':'Nom complet (comme sur le passeport)','a.email':'E-mail','a.nat':'Nationalité','a.dob':'Date de naissance','a.ref':'Code de parrainage (facultatif)','a.refHint':'Si un ambassadeur étudiant vous a inspiré.',
+ 'a.level':'Niveau d’études','a.inst':'Établissement actuel ou dernier','a.gpa':'Moyenne','a.gpaHint':'Par exemple 3.6/4.0 ou 82 %','a.eng':'Test d’anglais','a.score':'Score','a.hsk':'Chinois (HSK)','a.none':'Aucun','a.schol':'Je souhaite être considéré(e) pour une bourse','a.scholType':'Bourse',
+ 'a.choose':'Choisissez jusqu’à 3 programmes','a.chosen':'{n} sur 3 choisis','a.matchLevel':'Programmes de niveau {level} en premier.',
+ 'a.docsLead':'Déposez ce que vous avez maintenant ; le reste peut suivre.','a.upload':'Déposer','a.replace':'Remplacer','a.uploading':'Envoi…','a.uploaded':'Déposé','a.req':'Obligatoire','a.opt':'Si disponible',
+ 'a.consentLead':'Un consentement distinct par université','a.consentText':'J’accepte que Study in Shandong transmette mes informations personnelles (identité, coordonnées, parcours scolaire et documents déposés, dont mon passeport, information sensible) à {uni}, uniquement pour l’examen de mon admission, conformément à la loi de la RPC sur la protection des informations personnelles. Je peux retirer ce consentement à tout moment.',
+ 'a.consentPlat':'Traitement par la plateforme','a.consentPlatText':'J’ai lu la notice de confidentialité et j’accepte que Study in Shandong traite ma candidature pour la transmettre aux universités choisies et m’en montrer le suivi.',
+ 'a.review':'Vérification','a.via':'Vous nous avez trouvés via {src}','a.next':'Continuer','a.back':'Retour','a.submit':'Envoyer la candidature','a.submitting':'Envoi…',
+ 'a.aside':'Comment ça marche','a.aside1':'Un formulaire, jusqu’à trois programmes.','a.aside2':'Le bureau international de chaque université la reçoit en une minute.','a.aside3':'Suivez toutes les décisions au même endroit.','a.yourPicks':'Vos programmes',
+ 'e.req':'Indiquez : {f}.','e.email':'Saisissez une adresse comme nom@exemple.com.','e.prog':'Choisissez au moins un programme.','e.consent':'Cochez le consentement pour chaque université afin d’envoyer votre candidature.','e.max':'Trois programmes au maximum.','e.fix':'Vérifiez les champs signalés.',
+ 'doc.passport':'Page photo du passeport','doc.transcript':'Relevés de notes','doc.degree':'Diplôme le plus élevé','doc.notarization':'Copies certifiées conformes','doc.police':'Extrait de casier judiciaire','doc.physical':'Formulaire d’examen médical pour étrangers','doc.language':'Certificat de langue (IELTS / TOEFL / HSK)','doc.studyPlan':'Projet d’études ou lettre de motivation','doc.recommendation':'Deux lettres de recommandation',
+ 's.title':'Candidature envoyée','s.idLbl':'Votre numéro de candidature','s.deliv':'Transmise au bureau international de {uni} · alerte e-mail envoyée · {t}','s.console':'Ouvrir la console université (démo)','s.track':'Suivre ma candidature',
+ 't.submitted':'Envoyée','t.delivered':'Transmise à l’université','t.review':'En cours d’examen','t.decision':'Décision','t.jw202':'JW202','t.visa':'Visa','t.welcome':'Bienvenue au Shandong',
+ 'tr.title':'Suivre ma candidature','tr.empty':'Aucune candidature sur cet appareil','tr.start':'Commencer une candidature',
+ 'chat.fab':'Demandez au Shandong','chat.title':'Demandez au Shandong','chat.label':'Démo IA · réponses issues de sources officielles','chat.ph':'Bourses, coûts, visas…','chat.send':'Envoyer','chat.close':'Fermer','chat.hello':'Bonjour ! Choisissez une question ou écrivez la vôtre.','chat.fallback':'Pas encore de réponse vérifiée. Dans le service réel, un conseiller du bureau international répond sous un jour ouvré.','chat.src':'Source',
+ 'toast.prefill':'Candidat de démo rempli. Vérifiez puis envoyez.','toast.lang':'Langue : français'
+}};
+</script>
+<script>
+/* ================= media (verified URLs from research/media-assets.json) ================= */
+const PX='https://videos.pexels.com/video-files/';
+const WM='https://thumb.wikimedia.org/wikipedia/commons/thumb/';
+const UP='https://upload.wikimedia.org/wikipedia/commons/';
+const M={
+  vQdSkyline:'media/vQdSkyline.mp4',
+  vQdCoast:'media/vQdCoast.mp4',
+  vQdBeach:'media/vQdBeach.mp4',
+  vStairs:'media/vStairs.mp4',
+  vCampus:'media/vCampus.mp4',
+  vLantern:'media/vLantern.mp4',
+  vCallig:'media/vCallig.mp4',
+  vStudentsV:'media/vStudentsV.mp4',
+  vTeaV:'media/vTeaV.mp4',
+  vTrainV:'media/vTrainV.mp4',
+  vTaichi:'media/vTaichi.mp4',
+  iZhanqiao:'media/iZhanqiao.jpg',
+  iZhanqiao2:'media/iZhanqiao2.jpg',
+  iBeach2:'media/iBeach2.jpg',
+  iBadaguan:'media/iBadaguan.jpg',
+  iCathedral:'media/iCathedral.jpg',
+  iLaoshan:'media/iLaoshan.jpg',
+  iBaotu:'media/iBaotu.jpg',
+  iChaoran:'media/iChaoran.jpg',
+  iDeyue:'media/iDeyue.jpg',
+  iQianfo:'media/iQianfo.jpg',
+  iTaiGate:'media/iTaiGate.jpg',
+  iTaiGate2:'media/iTaiGate2.jpg',
+  iQufu:'media/iQufu.jpg',
+  iQufu2:'media/iQufu2.jpg',
+  iOuc:'media/iOuc.jpg',
+  iSduQd:'media/iSduQd.jpg',
+  iSduWh:'media/iSduWh.jpg',
+  iPenglai:'media/iPenglai.jpg',
+  iKite:'media/iKite.jpg',
+  iWeihai:'media/iWeihai.jpg'
+};
+
+/* hero reel: 5 beats, ~6s each */
+const BEATS=[
+  {type:'video',src:M.vQdSkyline,poster:M.iZhanqiao,cap:'cap.qd',cap2:'cap.qd2',field:'sea'},
+  {type:'kb',img:M.iChaoran,cap:'cap.jn',cap2:'cap.jn2',field:'pine'},
+  {type:'video',src:M.vStairs,poster:M.iTaiGate,cap:'cap.tai',cap2:'cap.tai2',field:'terra'},
+  {type:'video',src:M.vCampus,poster:null,cap:'cap.campus',cap2:'cap.campus2',field:'sea'},
+  {type:'video',src:M.vLantern,poster:null,cap:'cap.lantern',cap2:'cap.lantern2',field:'terra'}
+];
+
+/* ================= content ================= */
+const SMALL_CITIES=[
+  {id:'taian',name:{en:'Tai’an',zh:'泰安'},hook:{en:'Climb Mount Tai: 6,000+ steps to sunrise. First of the Five Great Mountains, UNESCO 1987.',zh:'登泰山：六千多级台阶看日出。五岳之首，1987 年列入世界遗产。'},img:M.iTaiGate2},
+  {id:'qufu',name:{en:'Qufu',zh:'曲阜'},hook:{en:'Study where Confucius taught: Temple, Mansion and Cemetery, UNESCO 1994.',zh:'在孔子讲学的地方读书：孔庙、孔府、孔林，1994 年列入世界遗产。'},img:M.iQufu},
+  {id:'yantai',name:{en:'Yantai',zh:'烟台'},hook:{en:'China’s wine coast, and the Penglai Pavilion of legend.',zh:'中国葡萄酒海岸，还有传说中的蓬莱阁。'},img:M.iPenglai},
+  {id:'weihai',name:{en:'Weihai',zh:'威海'},hook:{en:'Clean-air seaside city, the closest point in China to Korea.',zh:'空气清新的海滨城市，中国离韩国最近的地方。'},img:M.iWeihai},
+  {id:'weifang',name:{en:'Weifang',zh:'潍坊'},hook:{en:'World Kite Capital: the International Kite Festival every April since 1984.',zh:'世界风筝都：自 1984 年起每年四月举办国际风筝会。'},img:M.iKite},
+  {id:'zibo',name:{en:'Zibo',zh:'淄博'},hook:{en:'Capital of ancient Qi, birthplace of cuju (early football), and 2023’s viral barbecue city.',zh:'齐国故都，蹴鞠发源地，2023 年爆红的烧烤之城。'},img:null}
+];
+
+const UNIS={
+  ouc:{id:'ouc',name:{en:'Ocean University of China',zh:'中国海洋大学'},cn:'中国海洋大学',short:'OUC',city:'qingdao',
+    img:M.iOuc,video:M.vQdBeach,poster:M.iOuc,standIn:false,
+    founded:'1924',status:{en:'Project 985 · 211 · Double First-Class',zh:'985 · 211 · 双一流'},
+    campuses:{en:'Yushan, Laoshan, West Coast',zh:'鱼山、崂山、西海岸'},
+    known:{en:'Oceanography, marine biology, fisheries science',zh:'海洋科学、海洋生物学、水产'},
+    tagline:{en:'China’s leading ocean university, on the Qingdao coast since 1924.',zh:'中国顶尖的海洋大学，1924 年起扎根青岛海岸。'},
+    gallery:[{img:M.iOuc,c:{en:'Yushan campus',zh:'鱼山校区'}},{img:M.iBadaguan,c:{en:'Badaguan, near Yushan campus',zh:'八大关，毗邻鱼山校区'}},{img:M.iZhanqiao2,c:{en:'Zhanqiao Pier',zh:'栈桥'}},{img:M.iBeach2,c:{en:'No. 2 Bathing Beach',zh:'第二海水浴场'}},{img:M.iLaoshan,c:{en:'Laoshan, by Laoshan campus',zh:'崂山，崂山校区旁'}}],
+    culture:[
+      {d:{en:'Mar',zh:'3月'},t:{en:'Sailing taster day, Fushan Bay',zh:'浮山湾帆船体验日'},s:{en:'At the 2008 Olympic Sailing Center. Illustrative.',zh:'在 2008 年奥运帆船中心。示意活动。'}},
+      {d:{en:'Apr',zh:'4月'},t:{en:'Laoshan tea picking',zh:'崂山采茶'},s:{en:'Green tea on a Taoist mountain that rises from the sea. Illustrative.',zh:'在海上名山采摘崂山绿茶。示意活动。'}},
+      {d:{en:'Nov',zh:'11月'},t:{en:'International Culture Festival',zh:'国际文化节'},s:{en:'Food stalls and performances by students from every continent. Illustrative.',zh:'各大洲留学生的美食与表演。示意活动。'}}
+    ],
+    stories:[0,5,3]},
+  sdu:{id:'sdu',name:{en:'Shandong University',zh:'山东大学'},cn:'山东大学',short:'SDU',city:'jinan',
+    img:M.iSduQd,video:M.vCampus,poster:M.iSduQd,standIn:true,
+    founded:'1901',status:{en:'Project 985 · 211 · Double First-Class',zh:'985 · 211 · 双一流'},
+    campuses:{en:'Jinan (main), Qingdao, Weihai',zh:'济南（主校区）、青岛、威海'},
+    known:{en:'Mathematics, chemistry, clinical medicine, Chinese literature and history',zh:'数学、化学、临床医学、中国语言文学与历史'},
+    tagline:{en:'Founded in 1901 as 山东大学堂, one of China’s first modern universities.',zh:'前身为 1901 年创办的山东大学堂，中国最早的现代大学之一。'},
+    gallery:[{img:M.iSduQd,c:{en:'Qingdao campus',zh:'青岛校区'}},{img:M.iSduWh,c:{en:'Weihai campus',zh:'威海校区'}},{img:M.iBaotu,c:{en:'Baotu Spring, Jinan',zh:'济南趵突泉'}},{img:M.iChaoran,c:{en:'Daming Lake',zh:'大明湖'}},{img:M.iQianfo,c:{en:'From Qianfo Mountain',zh:'千佛山远眺'}}],
+    culture:[
+      {d:{en:'Feb',zh:'2月'},t:{en:'Lantern Festival at Baotu Spring',zh:'趵突泉元宵灯会'},s:{en:'Spring-water tea and lanterns on 20 Feb 2027.',zh:'2027 年 2 月 20 日，泉水茶与花灯。'}},
+      {d:{en:'May',zh:'5月'},t:{en:'Lu cuisine cooking class',zh:'鲁菜烹饪课'},s:{en:'Sweet-and-sour carp, the Jinan classic. Illustrative.',zh:'济南名菜糖醋鲤鱼。示意活动。'}},
+      {d:{en:'Sep',zh:'9月'},t:{en:'Qufu study trip',zh:'曲阜研学'},s:{en:'Temple, Mansion and Cemetery of Confucius. Illustrative.',zh:'孔庙、孔府、孔林。示意活动。'}}
+    ],
+    stories:[2,1,4]}
+};
+
+/* other universities (joining soon) */
+const SOON=[
+  ['中国石油大学（华东）','China University of Petroleum (East China)','Qingdao','青岛'],
+  ['青岛大学','Qingdao University','Qingdao','青岛'],
+  ['山东师范大学','Shandong Normal University','Jinan','济南'],
+  ['山东第一医科大学','Shandong First Medical University','Jinan','济南'],
+  ['山东科技大学','Shandong University of Science and Technology','Qingdao','青岛'],
+  ['齐鲁工业大学','Qilu University of Technology','Jinan','济南'],
+  ['济南大学','University of Jinan','Jinan','济南'],
+  ['曲阜师范大学','Qufu Normal University','Qufu','曲阜'],
+  ['烟台大学','Yantai University','Yantai','烟台'],
+  ['山东建筑大学','Shandong Jianzhu University','Jinan','济南'],
+  ['山东财经大学','Shandong University of Finance and Economics','Jinan','济南'],
+  ['山东中医药大学','Shandong University of Traditional Chinese Medicine','Jinan','济南'],
+  ['哈尔滨工业大学（威海）','Harbin Institute of Technology, Weihai','Weihai','威海'],
+  ['青岛科技大学','Qingdao University of Science and Technology','Qingdao','青岛'],
+  ['山东农业大学','Shandong Agricultural University','Tai’an','泰安'],
+  ['聊城大学','Liaocheng University','Liaocheng','聊城'],
+  ['临沂大学','Linyi University','Linyi','临沂'],
+  ['山东第二医科大学','Shandong Second Medical University','Weifang','潍坊'],
+  ['山东理工大学','Shandong University of Technology','Zibo','淄博'],
+  ['青岛理工大学','Qingdao University of Technology','Qingdao','青岛'],
+  ['鲁东大学','Ludong University','Yantai','烟台']
+];
+
+/* programs: ILLUSTRATIVE demo data */
+const PROGRAMS=[
+  {id:'ouc-mb-m',uni:'ouc',city:'qingdao',field:'marine',degree:'Master',lang:'English',dur:3,fee:30000,deadline:'2027-04-30',schol:['CSC','Shandong Provincial','University'],name:{en:'Marine Biology',zh:'海洋生物学'}},
+  {id:'ouc-po-p',uni:'ouc',city:'qingdao',field:'marine',degree:'PhD',lang:'English',dur:4,fee:38000,deadline:'2027-03-31',schol:['CSC','University'],name:{en:'Physical Oceanography',zh:'物理海洋学'}},
+  {id:'ouc-fs-m',uni:'ouc',city:'qingdao',field:'marine',degree:'Master',lang:'Chinese',dur:3,fee:26000,deadline:'2027-05-31',schol:['CSC','Shandong Provincial'],name:{en:'Fisheries Science',zh:'水产'}},
+  {id:'ouc-oe-b',uni:'ouc',city:'qingdao',field:'eng',degree:'Bachelor',lang:'Chinese',dur:4,fee:22000,deadline:'2027-06-15',schol:['Shandong Provincial','Sister-City'],name:{en:'Ocean Engineering',zh:'船舶与海洋工程'}},
+  {id:'ouc-es-m',uni:'ouc',city:'qingdao',field:'sci',degree:'Master',lang:'English',dur:3,fee:30000,deadline:'2027-04-30',schol:['CSC','Shandong Provincial'],name:{en:'Environmental Science',zh:'环境科学'}},
+  {id:'ouc-ib-b',uni:'ouc',city:'qingdao',field:'biz',degree:'Bachelor',lang:'English',dur:4,fee:24000,deadline:'2027-06-15',schol:['Shandong Provincial'],name:{en:'International Business',zh:'国际商务'}},
+  {id:'ouc-cl-l',uni:'ouc',city:'qingdao',field:'hum',degree:'Language',lang:'Chinese',dur:1,fee:16000,deadline:'2027-06-30',schol:['Sister-City'],name:{en:'Chinese Language Program',zh:'汉语进修项目'}},
+  {id:'ouc-mc-p',uni:'ouc',city:'qingdao',field:'marine',degree:'PhD',lang:'Chinese',dur:4,fee:33000,deadline:'2027-03-31',schol:['CSC'],name:{en:'Marine Chemistry',zh:'海洋化学'}},
+  {id:'sdu-mbbs-b',uni:'sdu',city:'jinan',field:'med',degree:'Bachelor',lang:'English',dur:6,fee:45000,deadline:'2027-05-31',schol:['University'],name:{en:'Clinical Medicine (MBBS)',zh:'临床医学（MBBS）'}},
+  {id:'sdu-math-m',uni:'sdu',city:'jinan',field:'sci',degree:'Master',lang:'English',dur:3,fee:28000,deadline:'2027-04-30',schol:['CSC','Shandong Provincial','University'],name:{en:'Mathematics',zh:'数学'}},
+  {id:'sdu-chem-p',uni:'sdu',city:'jinan',field:'sci',degree:'PhD',lang:'English',dur:4,fee:36000,deadline:'2027-03-31',schol:['CSC','University'],name:{en:'Chemistry',zh:'化学'}},
+  {id:'sdu-cs-m',uni:'sdu',city:'jinan',field:'eng',degree:'Master',lang:'English',dur:3,fee:30000,deadline:'2027-04-30',schol:['CSC','Shandong Provincial','University'],name:{en:'Computer Science and Technology',zh:'计算机科学与技术'}},
+  {id:'sdu-cll-m',uni:'sdu',city:'jinan',field:'hum',degree:'Master',lang:'Chinese',dur:3,fee:25000,deadline:'2027-05-31',schol:['CSC','Shandong Provincial'],name:{en:'Chinese Language and Literature',zh:'中国语言文学'}},
+  {id:'sdu-pa-m',uni:'sdu',city:'jinan',field:'soc',degree:'Master',lang:'English',dur:2,fee:28000,deadline:'2027-05-31',schol:['University'],name:{en:'Public Administration (MPA)',zh:'公共管理（MPA）'}},
+  {id:'sdu-ir-b',uni:'sdu',city:'jinan',field:'soc',degree:'Bachelor',lang:'Chinese',dur:4,fee:21000,deadline:'2027-06-15',schol:['Shandong Provincial','University'],name:{en:'International Politics',zh:'国际政治'}},
+  {id:'sdu-cl-l',uni:'sdu',city:'jinan',field:'hum',degree:'Language',lang:'Chinese',dur:1,fee:15000,deadline:'2027-06-30',schol:['Sister-City'],name:{en:'Chinese Language Program',zh:'汉语进修项目'}},
+  {id:'sdu-tr-m',uni:'sdu',city:'weihai',field:'hum',degree:'Master',lang:'Chinese',dur:3,fee:25000,deadline:'2027-05-31',schol:['Shandong Provincial'],name:{en:'Translation and Interpreting (Weihai campus)',zh:'翻译硕士（威海校区）'}},
+  {id:'sdu-mse-p',uni:'sdu',city:'jinan',field:'eng',degree:'PhD',lang:'English',dur:4,fee:36000,deadline:'2027-03-31',schol:['CSC','University'],name:{en:'Materials Science and Engineering',zh:'材料科学与工程'}}
+];
+
+/* student-life reels: SYNTHETIC captions */
+const REELS=[
+  {src:M.vStudentsV,q:{en:'Class ends at four. By five we’re on the sand at No. 1 Bathing Beach.',zh:'四点下课，五点我们已经在第一海水浴场的沙滩上了。'},who:{en:'Aigerim · Kazakhstan · Marine Biology',zh:'阿依古丽 · 哈萨克斯坦 · 海洋生物学'},uni:'ouc'},
+  {src:M.vTeaV,q:{en:'In Jinan you can brew tea with water from a living spring.',zh:'在济南，可以用活泉水泡茶。'},who:{en:'Minh · Vietnam · Chinese Literature',zh:'阿明 · 越南 · 中国语言文学'},uni:'sdu'},
+  {src:M.vTrainV,q:{en:'Ninety minutes to Beijing. Saturday is museum day.',zh:'到北京九十分钟，周六是逛博物馆的日子。'},who:{en:'Kwame · Ghana · Computer Science',zh:'夸梅 · 加纳 · 计算机科学'},uni:'sdu'},
+  {src:M.vCallig,q:{en:'In Qufu, where Confucius taught, I wrote 有朋自远方来 with a brush.',zh:'在孔子讲学的曲阜，我用毛笔写下了“有朋自远方来”。'},who:{en:'Sofia · Russia · Chinese Language',zh:'索菲亚 · 俄罗斯 · 汉语进修'},uni:'ouc'},
+  {src:M.vLantern,q:{en:'My first Lantern Festival, steam rising off the springs.',zh:'第一次过元宵节，泉水上冒着热气。'},who:{en:'Ji-woo · Korea · Clinical Medicine',zh:'智友 · 韩国 · 临床医学'},uni:'sdu'},
+  {src:M.vQdBeach,q:{en:'Fieldwork means a research boat, not a lecture hall.',zh:'野外实习是在科考船上，而不是教室里。'},who:{en:'Bilal · Pakistan · Physical Oceanography',zh:'比拉尔 · 巴基斯坦 · 物理海洋学'},uni:'ouc'}
+];
+
+/* events: dates indicative */
+const EVENTS=[
+  {m:{en:'Jan',zh:'1月'},d:'08',y:'2027',t:{en:'Study in Shandong global launch',zh:'“留学山东”全球发布'},s:{en:'Live from Jinan with students from many nations.',zh:'济南现场，多国学生参与，全球直播。'},city:{en:'Jinan',zh:'济南'},tag:'planned'},
+  {m:{en:'Jan',zh:'1月'},d:'23',y:'2027',t:{en:'Global Virtual Open Day',zh:'全球线上开放日'},s:{en:'Ask admissions officers and current students anything, in your language.',zh:'用你的语言向招生老师和在读学生提问。'},city:{en:'Online',zh:'线上'},tag:'planned'},
+  {m:{en:'Feb',zh:'2月'},d:'20',y:'2027',t:{en:'Lantern Festival at Baotu Spring',zh:'趵突泉元宵灯会'},s:{en:'Lanterns over “the No. 1 spring under heaven”.',zh:'“天下第一泉”畔的花灯。'},city:{en:'Jinan',zh:'济南'},tag:'indicative'},
+  {m:{en:'Apr',zh:'4月'},d:'—',y:'2027',t:{en:'Weifang International Kite Festival',zh:'潍坊国际风筝会'},s:{en:'Every April since 1984, in the World Kite Capital.',zh:'自 1984 年起每年四月举办。'},city:{en:'Weifang',zh:'潍坊'},tag:'indicative'},
+  {m:{en:'Aug',zh:'8月'},d:'—',y:'2027',t:{en:'Qingdao International Beer Festival',zh:'青岛国际啤酒节'},s:{en:'Running since 1991; Tsingtao was founded in 1903.',zh:'1991 年创办；青岛啤酒创立于 1903 年。'},city:{en:'Qingdao',zh:'青岛'},tag:'indicative'},
+  {m:{en:'Sep',zh:'9月'},d:'—',y:'2027',t:{en:'Confucius Culture Festival',zh:'孔子文化节'},s:{en:'Late September in Qufu, the birthplace of Confucius.',zh:'九月下旬，孔子故里曲阜。'},city:{en:'Qufu',zh:'曲阜'},tag:'indicative'}
+];
+
+/* scholarships: facts from research/02 */
+const SCHOLARSHIPS=[
+  {id:'csc',levels:['Bachelor','Master','PhD','Language'],sister:false,
+    name:{en:'Chinese Government Scholarship (CSC)',zh:'中国政府奖学金'},cn:'中国政府奖学金',
+    amt:{en:'Full or partial',zh:'全额或部分'},
+    covers:{en:['Tuition, accommodation and medical insurance','Living allowance for full awards','Places at SDU, OUC, UPC and others'],zh:['学费、住宿费和医疗保险','全额奖学金含生活费','山东大学、中国海洋大学、中国石油大学（华东）等设有名额']},
+    how:{en:'Apply through a Chinese embassy or directly to the university. Most windows run January to April.',zh:'通过中国驻外使馆或直接向大学申请，申请期多在 1 月至 4 月。'}},
+  {id:'prov',levels:['Bachelor','Master'],sister:false,
+    name:{en:'Shandong Provincial Government Scholarship',zh:'山东省政府奖学金'},cn:'山东省政府奖学金',
+    amt:{en:'Full + RMB 1,000–1,200 allowance',zh:'全额 + 1,000–1,200 元生活补助'},
+    covers:{en:['Tuition, accommodation, comprehensive medical insurance','Living allowance: RMB 1,000 (bachelor’s), RMB 1,200 (master’s)','HSK 4, or IELTS 6.0 / TOEFL 70 / Duolingo 100','Master’s applicants under 35; bachelor’s need a CSCA result from 2026'],zh:['学费、住宿费、综合医疗保险','生活补助：本科 1,000 元，硕士 1,200 元','HSK 4 级，或雅思 6.0 / 托福 70 / 多邻国 100','硕士申请人 35 岁以下；2026 年起本科需 CSCA 成绩']},
+    how:{en:'Apply online to the host university. At the University of Jinan the deadline is around 10 June.',zh:'向接收大学在线申请。济南大学截止日期约为 6 月 10 日。'}},
+  {id:'sister',levels:['Bachelor','Master','PhD','Language'],sister:true,
+    name:{en:'Shandong Sister-City Scholarship',zh:'山东省友城留学生奖学金'},cn:'山东省友城留学生奖学金',
+    amt:{en:'RMB 30,000 per year',zh:'每年 30,000 元'},
+    covers:{en:['Paid to the host university: registration, tuition, accommodation, insurance','Language or degree study, minimum 6 months','Ages 18–45 (under 30 for bachelor’s)'],zh:['拨付接收大学：注册费、学费、住宿费、保险','语言或学历学习，至少 6 个月','18–45 岁（本科 30 岁以下）']},
+    how:{en:'Choose three host universities, then apply through your city’s sister-city or friendship authority, which sends a recommendation to Shandong.',zh:'选择三所接收大学，通过所在友好城市或友好组织推荐，报送山东。'}},
+  {id:'jinan',levels:['Bachelor','Master','PhD'],sister:true,
+    name:{en:'Jinan Sister-City Scholarship',zh:'济南市友城奖学金'},cn:'济南市友城奖学金',
+    amt:{en:'City award',zh:'市级奖学金'},
+    covers:{en:['For students from Jinan’s sister and friendship cities','Hosted at Shandong University'],zh:['面向济南友好城市的学生','由山东大学承办']},
+    how:{en:'See Shandong University’s international student office for the current call.',zh:'以山东大学国际学生办公室发布的当年通知为准。'}},
+  {id:'sdu',levels:['Bachelor','Master','PhD'],sister:false,
+    name:{en:'SDU Scholarship for Outstanding International Students',zh:'山东大学优秀国际学生奖学金'},cn:'山东大学优秀国际学生奖学金',
+    amt:{en:'Full or partial',zh:'全额或部分'},
+    covers:{en:['University award for strong applicants','Age limits: under 25 (bachelor’s), under 35 (master’s), under 40 (PhD)'],zh:['面向优秀申请人的校级奖学金','年龄：本科 25 岁以下，硕士 35 岁以下，博士 40 岁以下']},
+    how:{en:'Tick “scholarship” on your application to Shandong University.',zh:'申请山东大学时勾选“申请奖学金”。'}}
+];
+
+const COUNTRIES=[['PK','Pakistan'],['KZ','Kazakhstan'],['KR','Korea, Republic of'],['RU','Russia'],['UZ','Uzbekistan'],['KG','Kyrgyzstan'],['TJ','Tajikistan'],['MN','Mongolia'],['JP','Japan'],['ID','Indonesia'],['TH','Thailand'],['VN','Vietnam'],['MY','Malaysia'],['BD','Bangladesh'],['NP','Nepal'],['IN','India'],['NG','Nigeria'],['GH','Ghana'],['KE','Kenya'],['TZ','Tanzania'],['ET','Ethiopia'],['EG','Egypt'],['MA','Morocco'],['SA','Saudi Arabia'],['AE','United Arab Emirates'],['FR','France'],['DE','Germany'],['GB','United Kingdom'],['US','United States'],['BR','Brazil'],['OTHER','Other']];
+
+const DOCS=[['passport',1],['transcript',1],['degree',1],['notarization',0],['police',0],['physical',0],['language',1],['studyPlan',1],['recommendation',0]];
+
+const CHANNELS={instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',facebook:'Facebook',vk:'VK',wechat:'WeChat',telegram:'Telegram',amb:'a student ambassador',google:'Google',baidu:'Baidu',naver:'Naver',direct:'a direct visit'};
+const CAMPAIGNS={'72h-qingdao':'72 Hours in Qingdao','72h-jinan':'Jinan: 72 Hours, 72 Springs','friends-from-afar':'#FriendsFromAfar','my-shandong-life':'My Shandong Life','open-day':'Global Virtual Open Day'};
+</script>
+<script>
+/* ================= Ask Shandong: scripted answers ================= */
+const QA=[
+ {id:'schol',k:['scholar','csc','grant','funding','奖学','资助','стипенд','грант','장학','منح','منحة','bourse'],
+  q:{en:'What scholarships can I get?',zh:'我能申请哪些奖学金？',ru:'Какие стипендии я могу получить?',ko:'어떤 장학금을 받을 수 있나요?',ar:'ما المنح التي يمكنني الحصول عليها؟',fr:'Quelles bourses puis-je obtenir ?'},
+  a:{en:'There are five routes. The Chinese Government Scholarship (full or partial, via an embassy or the university, usually January to April). The Shandong Provincial Government Scholarship: tuition, accommodation and medical insurance plus a living allowance of RMB 1,000 for bachelor’s or RMB 1,200 for master’s. The Sister-City Scholarship: RMB 30,000 a year paid to your university if your city is a Shandong sister city. And university awards such as Shandong University’s scholarship for outstanding international students.',
+     zh:'共有五种途径：中国政府奖学金（全额或部分，通过使馆或大学申请，一般在 1–4 月）；山东省政府奖学金，免学费、住宿费和医疗保险，另有生活补助，本科 1,000 元、硕士 1,200 元；友城奖学金，如果你的城市是山东的友好城市，每年 30,000 元拨付到大学；以及山东大学优秀国际学生奖学金等校级奖学金。',
+     ru:'Есть пять путей: стипендия правительства КНР (полная или частичная, через посольство или университет, обычно январь–апрель); стипендия правительства провинции Шаньдун (обучение, проживание, страховка и пособие 1 000 юаней для бакалавров и 1 200 для магистров); стипендия городов-побратимов (30 000 юаней в год, если ваш город — побратим Шаньдуна); а также университетские стипендии, например Шаньдунского университета.',
+     ko:'다섯 가지 경로가 있습니다. 중국 정부 장학금(전액 또는 일부, 대사관이나 대학을 통해 보통 1~4월 신청), 산둥성 정부 장학금(학비·기숙사·의료보험과 생활비: 학사 1,000위안, 석사 1,200위안), 자매도시 장학금(거주 도시가 산둥의 자매도시라면 연 30,000위안을 대학에 지급), 그리고 산둥대학교 우수 유학생 장학금 같은 대학 장학금입니다.',
+     ar:'هناك خمسة مسارات: منحة الحكومة الصينية (كاملة أو جزئية، عبر السفارة أو الجامعة، عادةً من يناير إلى أبريل)؛ ومنحة حكومة مقاطعة شاندونغ (الرسوم والسكن والتأمين الطبي مع مخصص معيشة 1000 يوان للبكالوريوس و1200 للماجستير)؛ ومنحة المدن الشقيقة (30000 يوان سنويًا تُدفع للجامعة إذا كانت مدينتك شقيقة لشاندونغ)؛ ومنح الجامعات مثل منحة جامعة شاندونغ للطلاب المتميزين.',
+     fr:'Cinq voies : la bourse du gouvernement chinois (complète ou partielle, via l’ambassade ou l’université, en général de janvier à avril) ; la bourse du gouvernement provincial du Shandong (frais, logement, assurance et allocation de 1 000 RMB en licence ou 1 200 RMB en master) ; la bourse des villes jumelées (30 000 RMB par an versés à l’université si votre ville est jumelée avec le Shandong) ; et les bourses d’université, comme celle de l’Université du Shandong.'},
+  src:'Shandong Provincial Government Scholarship (University of Jinan notice); Sister-City Scholarship (Shandong Foreign Affairs Office notice)'},
+ {id:'cost',k:['cost','price','tuition','fee','money','budget','费用','学费','生活费','多少钱','стоим','цена','деньг','비용','학비','생활비','تكلف','رسوم','coût','frais','prix'],
+  q:{en:'How much does it cost?',zh:'学费和生活费是多少？',ru:'Сколько это стоит?',ko:'비용은 얼마인가요?',ar:'كم تبلغ التكاليف؟',fr:'Combien ça coûte ?'},
+  a:{en:'Indicative ranges: tuition RMB 16,000–28,000 a year for bachelor’s, 20,000–35,000 for master’s, 30,000–48,000 for English-taught medicine. Living costs are about RMB 2,500–4,000 a month in Qingdao and 2,000–3,500 in Jinan, roughly 40–50% less than Beijing or Shanghai. Insurance is RMB 800 a year. Check each 2027 brochure for exact fees.',
+     zh:'参考区间：本科学费每年 16,000–28,000 元，硕士 20,000–35,000 元，英文授课医学 30,000–48,000 元。生活费青岛每月约 2,500–4,000 元，济南约 2,000–3,500 元，比北京、上海低约四到五成。保险每年 800 元。具体以各校 2027 年招生简章为准。',
+     ru:'Ориентировочно: обучение 16 000–28 000 юаней в год (бакалавриат), 20 000–35 000 (магистратура), 30 000–48 000 (медицина на английском). Проживание: около 2 500–4 000 юаней в месяц в Циндао и 2 000–3 500 в Цзинане, примерно на 40–50% дешевле Пекина и Шанхая. Страховка 800 юаней в год.',
+     ko:'참고 범위: 학비는 학사 연 16,000~28,000위안, 석사 20,000~35,000위안, 영어 의학 30,000~48,000위안입니다. 생활비는 칭다오 월 2,500~4,000위안, 지난 2,000~3,500위안으로 베이징·상하이보다 약 40~50% 저렴합니다. 보험은 연 800위안입니다.',
+     ar:'نطاقات تقريبية: الرسوم 16000–28000 يوان سنويًا للبكالوريوس، و20000–35000 للماجستير، و30000–48000 للطب بالإنجليزية. تكاليف المعيشة نحو 2500–4000 يوان شهريًا في تشينغداو و2000–3500 في جينان، أي أقل بنحو 40–50% من بكين وشنغهاي. التأمين 800 يوان سنويًا.',
+     fr:'Fourchettes indicatives : 16 000–28 000 RMB par an en licence, 20 000–35 000 en master, 30 000–48 000 pour la médecine en anglais. La vie coûte environ 2 500–4 000 RMB par mois à Qingdao et 2 000–3 500 à Jinan, soit 40 à 50 % de moins qu’à Pékin ou Shanghai. Assurance : 800 RMB par an.'},
+  src:'Typical Shandong university fee schedules (indicative)'},
+ {id:'lang',k:['hsk','ielts','toefl','duolingo','english','chinese level','language','汉语','语言','雅思','托福','язык','английск','китайск','어학','영어','중국어','لغة','إنجليز','langue','anglais'],
+  q:{en:'Do I need HSK or IELTS?',zh:'需要 HSK 或雅思成绩吗？',ru:'Нужен ли HSK или IELTS?',ko:'HSK나 IELTS가 필요한가요?',ar:'هل أحتاج إلى HSK أو IELTS؟',fr:'Ai-je besoin du HSK ou de l’IELTS ?'},
+  a:{en:'English-taught programs usually ask for IELTS 6.0 or TOEFL 70–80. Chinese-taught degrees usually ask for HSK 4 for bachelor’s, and often HSK 5 for postgraduate study. The Provincial Government Scholarship accepts HSK 4, or IELTS 6.0, TOEFL 70 or Duolingo 100.',
+     zh:'英文授课项目一般要求雅思 6.0 或托福 70–80。中文授课本科一般要求 HSK 4 级，研究生通常要求 HSK 5 级。山东省政府奖学金接受 HSK 4 级，或雅思 6.0、托福 70、多邻国 100。',
+     ru:'Для программ на английском обычно нужен IELTS 6.0 или TOEFL 70–80. Для обучения на китайском — HSK 4 для бакалавриата и часто HSK 5 для магистратуры. Провинциальная стипендия принимает HSK 4 или IELTS 6.0 / TOEFL 70 / Duolingo 100.',
+     ko:'영어 과정은 보통 IELTS 6.0 또는 TOEFL 70~80을 요구합니다. 중국어 과정은 학사 HSK 4급, 대학원은 흔히 HSK 5급입니다. 산둥성 정부 장학금은 HSK 4급 또는 IELTS 6.0 / TOEFL 70 / Duolingo 100을 인정합니다.',
+     ar:'البرامج بالإنجليزية تطلب عادةً IELTS 6.0 أو TOEFL 70–80. البرامج بالصينية تطلب عادةً HSK 4 للبكالوريوس، وغالبًا HSK 5 للدراسات العليا. منحة المقاطعة تقبل HSK 4 أو IELTS 6.0 أو TOEFL 70 أو Duolingo 100.',
+     fr:'Les programmes en anglais demandent en général l’IELTS 6.0 ou le TOEFL 70–80. En chinois : HSK 4 pour la licence, souvent HSK 5 pour les études supérieures. La bourse provinciale accepte HSK 4, IELTS 6.0, TOEFL 70 ou Duolingo 100.'},
+  src:'University of Jinan scholarship page; university admissions requirements'},
+ {id:'visa',k:['visa','jw202','jw201','x1','x2','residence','permit','签证','居留','виза','визу','비자','تأشيرة','إقامة','titre de séjour'],
+  q:{en:'How do the visa and JW202 work?',zh:'签证和 JW202 怎么办？',ru:'Как получить визу и JW202?',ko:'비자와 JW202는 어떻게 받나요?',ar:'كيف تعمل التأشيرة ونموذج JW202؟',fr:'Comment fonctionnent le visa et le JW202 ?'},
+  a:{en:'Once admitted, your university sends an Admission Notice and the JW202 form (Visa Application for Study in China). Take both to a Chinese embassy or consulate to apply for an X1 visa (study over 180 days) or X2 (up to 180 days). Within 30 days of arriving, apply for a residence permit at the local exit-entry office; your university’s international office helps you do it.',
+     zh:'录取后，大学会寄发录取通知书和 JW202 表（外国留学人员来华签证申请表）。持这两份材料到中国驻外使领馆申请 X1 签证（学习超过 180 天）或 X2 签证（180 天以内）。入境后 30 日内到当地出入境管理部门办理居留许可，大学国际学生办公室会协助。',
+     ru:'После зачисления университет отправит уведомление о зачислении и форму JW202. С ними подайте на визу X1 (учёба более 180 дней) или X2 (до 180 дней) в посольстве или консульстве КНР. В течение 30 дней после прибытия оформите вид на жительство; международный отдел поможет.',
+     ko:'합격하면 대학이 입학통지서와 JW202 양식을 보냅니다. 두 서류로 중국 대사관이나 영사관에서 X1 비자(180일 초과) 또는 X2 비자(180일 이내)를 신청합니다. 입국 후 30일 이내에 거류허가를 신청해야 하며, 대학 국제처가 도와줍니다.',
+     ar:'بعد القبول ترسل الجامعة إشعار القبول ونموذج JW202. قدّمهما إلى سفارة أو قنصلية صينية للحصول على تأشيرة X1 (دراسة أكثر من 180 يومًا) أو X2 (حتى 180 يومًا). خلال 30 يومًا من الوصول تقدّم بطلب تصريح إقامة، ويساعدك المكتب الدولي في الجامعة.',
+     fr:'Une fois admis, l’université envoie l’avis d’admission et le formulaire JW202. Présentez-les à l’ambassade ou au consulat de Chine pour un visa X1 (plus de 180 jours) ou X2 (jusqu’à 180 jours). Dans les 30 jours suivant l’arrivée, demandez un titre de séjour ; le bureau international vous accompagne.'},
+  src:'National Immigration Administration and Chinese embassy visa guidance'},
+ {id:'dead',k:['deadline','when','date','close','截止','什么时候','срок','дедлайн','마감','언제','موعد','آخر','date limite','quand'],
+  q:{en:'When are the deadlines?',zh:'申请截止日期是什么时候？',ru:'Когда сроки подачи?',ko:'마감일은 언제인가요?',ar:'ما هي المواعيد النهائية؟',fr:'Quelles sont les dates limites ?'},
+  a:{en:'Chinese Government Scholarship windows usually run January to April. The Provincial Government Scholarship closes around 10 June at the University of Jinan. Self-funded programs for September 2027 mostly close between March and June. Every program on this site shows its own deadline (illustrative in this demo).',
+     zh:'中国政府奖学金申请期一般在 1 月至 4 月；山东省政府奖学金在济南大学的截止日期约为 6 月 10 日；2027 年 9 月入学的自费项目大多在 3 月至 6 月截止。本站每个项目都标注了截止日期（演示数据为示意）。',
+     ru:'Стипендия правительства КНР: обычно январь–апрель. Провинциальная стипендия: около 10 июня (Цзинаньский университет). Платные программы на сентябрь 2027 закрываются в основном в марте–июне. У каждой программы на сайте указан свой срок (в демо — иллюстративно).',
+     ko:'중국 정부 장학금은 보통 1~4월, 산둥성 정부 장학금은 지난대학 기준 6월 10일경 마감됩니다. 2027년 9월 입학 자비 과정은 대부분 3~6월에 마감합니다. 사이트의 각 프로그램에 마감일이 표시됩니다(데모는 예시).',
+     ar:'منحة الحكومة الصينية عادةً من يناير إلى أبريل. منحة المقاطعة تُغلق نحو 10 يونيو في جامعة جينان. معظم البرامج ذاتية التمويل لسبتمبر 2027 تُغلق بين مارس ويونيو. يظهر موعد كل برنامج في الموقع (توضيحي في هذا العرض).',
+     fr:'Bourse du gouvernement chinois : en général de janvier à avril. Bourse provinciale : vers le 10 juin à l’Université de Jinan. Les programmes payants de septembre 2027 ferment surtout entre mars et juin. Chaque programme affiche sa date (illustrative dans cette démo).'},
+  src:'University of Jinan scholarship page; university admission calendars'},
+ {id:'safe',k:['safe','safety','security','emergency','police','安全','紧急','безопас','полиц','안전','응급','أمان','آمن','طوارئ','sécurité','sûr'],
+  q:{en:'Is Shandong safe for international students?',zh:'山东对国际学生安全吗？',ru:'Безопасно ли в Шаньдуне?',ko:'산둥은 유학생에게 안전한가요?',ar:'هل شاندونغ آمنة للطلاب الدوليين؟',fr:'Le Shandong est-il sûr pour les étudiants ?'},
+  a:{en:'Universities run 24-hour campus security and an international student office that supports you from the day you arrive. Emergency numbers in China: 110 police, 120 ambulance, 119 fire. Your university also gives you its own international student hotline at registration.',
+     zh:'各高校实行 24 小时校园安保，国际学生办公室从你抵达当天起提供支持。中国的紧急电话：110 报警、120 急救、119 火警。报到时学校还会提供国际学生专线。',
+     ru:'В университетах круглосуточная охрана кампуса и международный отдел, который помогает с первого дня. Экстренные номера в Китае: 110 полиция, 120 скорая, 119 пожарные. При регистрации вам дадут горячую линию для иностранных студентов.',
+     ko:'대학은 24시간 캠퍼스 보안과 도착 첫날부터 돕는 국제처를 운영합니다. 중국 긴급 번호: 경찰 110, 구급 120, 화재 119. 등록할 때 유학생 전용 핫라인도 안내받습니다.',
+     ar:'توفر الجامعات أمنًا على مدار الساعة ومكتبًا للطلاب الدوليين يساعدك منذ يوم وصولك. أرقام الطوارئ في الصين: 110 الشرطة، 120 الإسعاف، 119 الإطفاء. وتمنحك الجامعة خطًا ساخنًا للطلاب الدوليين عند التسجيل.',
+     fr:'Les universités assurent une sécurité 24 h/24 et un bureau international vous accompagne dès l’arrivée. Urgences en Chine : 110 police, 120 ambulance, 119 pompiers. Votre université vous donne aussi sa ligne dédiée à l’inscription.'},
+  src:'Chinese national emergency numbers; university international student offices'},
+ {id:'eng',k:['english-taught','in english','mbbs','medicine','taught','英文授课','医学','на английском','медицин','영어로','의학','بالإنجليزية','الطب','en anglais','médecine'],
+  q:{en:'Can I study in English?',zh:'可以用英文学习吗？',ru:'Можно учиться на английском?',ko:'영어로 공부할 수 있나요?',ar:'هل يمكنني الدراسة بالإنجليزية؟',fr:'Puis-je étudier en anglais ?'},
+  a:{en:'Yes. Many programs are taught in English, including clinical medicine (MBBS) at Shandong University and several master’s and PhD programs at Ocean University of China and Shandong University. In the program finder, set “Taught in” to English.',
+     zh:'可以。很多项目用英文授课，包括山东大学的临床医学（MBBS），以及中国海洋大学和山东大学的多个硕士、博士项目。在项目查找中把“授课语言”设为英语即可。',
+     ru:'Да. Многие программы ведутся на английском, включая медицину (MBBS) в Шаньдунском университете и ряд магистерских и PhD-программ в OUC и SDU. В поиске выберите «Язык обучения: английский».',
+     ko:'네. 산둥대학교 임상의학(MBBS)과 중국해양대학교·산둥대학교의 여러 석·박사 과정이 영어로 진행됩니다. 프로그램 찾기에서 수업 언어를 영어로 선택하세요.',
+     ar:'نعم. كثير من البرامج تُدرَّس بالإنجليزية، منها الطب (MBBS) في جامعة شاندونغ وعدة برامج ماجستير ودكتوراه في جامعة المحيط الصينية وجامعة شاندونغ. اختر «الإنجليزية» في لغة التدريس.',
+     fr:'Oui. De nombreux programmes sont en anglais, dont la médecine (MBBS) à l’Université du Shandong et plusieurs masters et doctorats à l’OUC et à la SDU. Dans le moteur, choisissez « anglais ».'},
+  src:'University program lists (illustrative program data in this demo)'}
+];
+</script>
+<script>
+(function(){
+'use strict';
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+  raw(k){try{return localStorage.getItem(k)}catch(e){return null}}
+};
+const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S={lang:'en',route:'home',filters:{q:'',field:'',degree:'',city:'',lang:'',schol:false},schLevel:'',schSister:false,uniTab:'prog',chatOpen:false};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function t(k,v){let s=(I[S.lang]&&I[S.lang][k]!=null)?I[S.lang][k]:(I.en[k]!=null?I.en[k]:k);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
+const L=o=>o==null?'':(o[S.lang]!=null?o[S.lang]:(o.en!=null?o.en:o));
+const ico=(n,c='')=>`<svg class="i ${c}" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
+const fmt=n=>Number(n).toLocaleString(S.lang==='zh'?'zh-CN':'en-US');
+const hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function toast(msg,icon='check'){const el=$('#toast');el.innerHTML=ico(icon)+'<span>'+esc(msg)+'</span>';el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),3200)}
+const uniName=id=>L(UNIS[id].name);
+const progById=id=>PROGRAMS.find(p=>p.id===id);
+const degL=d=>t('deg.'+d), cityL=c=>t('city.'+c), lngL=l=>t('lng.'+l), fldL=f=>t('fld.'+f);
+const durL=n=>n===1?t('yr1'):t('yr',{n});
+const FIELDS=['marine','med','eng','sci','biz','hum','soc'];
+const DEGREES=['Bachelor','Master','PhD','Language'];
+const CITIES=['qingdao','jinan','weihai'];
+
+/* ---------- UTM attribution (first touch + last touch) ---------- */
+(function captureTouch(){
+  const now=new Date().toISOString();
+  const q=new URLSearchParams(location.search);
+  const src=(q.get('utm_source')||'').toLowerCase();
+  let last;
+  if(src){last={channel:src,campaign:q.get('utm_campaign')||'',content:q.get('utm_content')||'',at:now}}
+  else{let ch='direct';try{if(document.referrer){const h=new URL(document.referrer).hostname;if(!/^$|localhost/.test(h))ch=h.replace(/^www\./,'').split('.')[0]}}catch(e){}last={channel:ch,campaign:'',at:now}}
+  if(!store.raw('sis.firstTouch'))store.set('sis.firstTouch',last);
+  store.set('sis.lastTouch',last);
+})();
+function touchLabel(tc){if(!tc)return '';const ch=CHANNELS[tc.channel]||(tc.channel?tc.channel.charAt(0).toUpperCase()+tc.channel.slice(1):'');const cp=CAMPAIGNS[tc.campaign]||tc.campaign||'';return cp?ch+' · '+cp:ch}
+
+/* ---------- language ---------- */
+function setLang(code,announce){
+  if(!I[code])code='en';S.lang=code;store.set('sis.lang',code);
+  const html=document.documentElement;html.lang=code==='zh'?'zh-CN':code;html.dir=code==='ar'?'rtl':'ltr';
+  $('#skip').textContent=t('skip');$('#concept-t').textContent=t('concept');
+  renderHeader();renderFooter();renderChatShell();render(true);
+  if(announce)toast(t('toast.lang'),'globe');
+}
+
+/* ---------- header / nav ---------- */
+const NAV=[['universities','nav.unis'],['cities','nav.cities'],['scholarships','nav.scholar'],['life','nav.life'],['events','nav.events'],['track','nav.track']];
+const LOGO=`<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1d4ea0"/><path d="M0 9a9 9 0 0 1 9-9h16a9 9 0 0 1 9 9v6H0z" fill="#b5432c"/><path d="M0 13.5c0 2.6 2.4 4.5 5.7 4.5S11.3 16.1 11.3 13.5c0 2.6 2.4 4.5 5.7 4.5s5.7-1.9 5.7-4.5c0 2.6 2.4 4.5 5.6 4.5S34 16.1 34 13.5V9H0z" fill="#b5432c"/><path d="M5 25.5c2 0 2-1.6 4-1.6s2 1.6 4 1.6 2-1.6 4-1.6 2 1.6 4 1.6 2-1.6 4-1.6 2 1.6 4 1.6" stroke="#f3efe7" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
+function renderHeader(){
+  const cur=S.route==='uni'?'universities':S.route;
+  $('#hdr').innerHTML=`<div class="wrap bar">
+    <a class="logo" href="#home" aria-label="Study in Shandong 留学山东, home">${LOGO}<span><span class="l-en">Study in Shandong</span><br><span class="l-zh">留学山东</span></span></a>
+    <nav class="nav" aria-label="Main">${NAV.map(([r,k])=>`<a href="#${r}" ${cur===r?'aria-current="page"':''}>${esc(t(k))}</a>`).join('')}</nav>
+    <div class="hdr-actions">
+      <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t('nav.lang'))}">${ico('globe','sm')}<span class="lang-long">${esc(LANGS.find(l=>l.code===S.lang).native)}</span><span class="lang-short">${S.lang.toUpperCase()}</span></button>
+      <a class="btn btn-commit btn-apply" href="#apply">${esc(t('nav.apply'))}</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="${esc(t('nav.menu'))}" aria-expanded="false" aria-controls="sheet">${ico('menu')}</button>
+    </div>
+    <ul class="lang-menu" id="lang-menu" role="menu">${LANGS.map(l=>`<li role="none"><button role="menuitemradio" aria-checked="${l.code===S.lang}" data-lang="${l.code}" lang="${l.code}"><span>${l.native}</span><small>${l.name}</small></button></li>`).join('')}</ul>
+  </div>`;
+  const lb=$('#lang-btn'),lm=$('#lang-menu');
+  lb.onclick=e=>{e.stopPropagation();const o=lm.classList.toggle('open');lb.setAttribute('aria-expanded',o);if(o)lm.querySelector('[aria-checked="true"]').focus()};
+  lm.onclick=e=>{const b=e.target.closest('[data-lang]');if(b){lm.classList.remove('open');setLang(b.dataset.lang,true);$('#lang-btn').focus()}};
+  lm.onkeydown=e=>{const items=$$('button',lm);let i=items.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus()}else if(e.key==='ArrowUp'){e.preventDefault();items[(i-1+items.length)%items.length].focus()}else if(e.key==='Escape'){lm.classList.remove('open');lb.setAttribute('aria-expanded','false');lb.focus()}};
+  $('#menu-btn').onclick=openSheet;
+  updateHeaderSolid();
+}
+function renderSheet(){
+  $('#sheet').innerHTML=`<div class="top"><a class="logo" href="#home">${LOGO}<span><span class="l-en">Study in Shandong</span><br><span class="l-zh">留学山东</span></span></a><button class="menu-btn" style="display:inline-flex" id="sheet-x" type="button" aria-label="${esc(t('nav.close'))}">${ico('x')}</button></div>
+  <nav aria-label="Mobile">${[['home','nav.home'],...NAV,['apply','nav.apply']].map(([r,k])=>`<a href="#${r}">${esc(t(k))}</a>`).join('')}</nav>
+  <div class="langs" role="group" aria-label="${esc(t('nav.lang'))}">${LANGS.map(l=>`<button type="button" data-lang="${l.code}" lang="${l.code}" aria-checked="${l.code===S.lang}" role="radio">${l.native}</button>`).join('')}</div>`;
+  $('#sheet-x').onclick=closeSheet;
+  $('#sheet').onclick=e=>{const b=e.target.closest('[data-lang]');if(b){setLang(b.dataset.lang,true);renderSheet();return}if(e.target.closest('nav a'))closeSheet()};
+}
+function openSheet(){renderSheet();const s=$('#sheet');s.hidden=false;requestAnimationFrame(()=>s.classList.add('open'));$('#menu-btn').setAttribute('aria-expanded','true');document.body.style.overflow='hidden';setTimeout(()=>$('#sheet-x').focus(),50)}
+function closeSheet(){const s=$('#sheet');s.classList.remove('open');document.body.style.overflow='';const mb=$('#menu-btn');if(mb){mb.setAttribute('aria-expanded','false')}setTimeout(()=>{s.hidden=true},500)}
+document.addEventListener('click',e=>{const lm=$('#lang-menu');if(lm&&lm.classList.contains('open')&&!e.target.closest('#lang-menu')){lm.classList.remove('open');$('#lang-btn').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('open'))closeSheet();if(S.chatOpen)toggleChat(false)}});
+function updateHeaderSolid(){const h=$('#hdr');if(!h)return;const overHero=S.route==='home'||S.route==='uni';h.classList.toggle('solid',!overHero||window.scrollY>(overHero?(S.route==='home'?420:320):0))}
+window.addEventListener('scroll',updateHeaderSolid,{passive:true});
+
+/* ---------- media helpers ---------- */
+function vid(src,{poster='',auto=false,lazy=true,cls=''}={}){
+  return `<video class="${cls}" muted playsinline loop ${auto?'autoplay':''} preload="${lazy?'none':'metadata'}" ${poster?`style="background:url('${poster}') center/cover"`:''} ${lazy?`data-src="${src}"`:`src="${src}"`} aria-hidden="true" tabindex="-1"></video>`;
+}
+function killOnError(v){v.addEventListener('error',()=>v.classList.add('dead'),{once:true})}
+let lazyIO;
+function wireLazyVideos(root){
+  if(lazyIO)lazyIO.disconnect();
+  lazyIO=new IntersectionObserver(ents=>{ents.forEach(en=>{const v=en.target;if(en.isIntersecting){if(v.dataset.src&&!v.src){v.src=v.dataset.src;v.preload='auto'}if(!RM){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}else{v.pause()}})},{rootMargin:'120px 0px',threshold:.25});
+  $$('video[data-src]',root).filter(v=>!v.closest('.beat')).forEach(v=>{killOnError(v);lazyIO.observe(v)});
+}
+
+/* ---------- hero reel ---------- */
+const reel={i:0,timer:null,paused:RM,els:[],dur:6000};
+function heroHTML(){
+  return `<section class="hero" id="hero" aria-label="Study in Shandong">
+   <div class="stage" id="stage">
+    ${BEATS.map((b,i)=>`<div class="beat field-${b.field} ${i===0?'on':''}" data-i="${i}" ${b.poster?`style="background-image:url('${b.poster}');background-size:cover;background-position:center"`:''}>${b.type==='video'?`<video muted playsinline ${i===0?'autoplay':''} loop preload="${i===0?'metadata':'none'}" ${i===0?`src="${b.src}"`:`data-src="${b.src}"`} aria-hidden="true" tabindex="-1"></video>`:`<div class="kb" style="background-image:url('${b.img}')"></div>`}</div>`).join('')}
+    <div class="stage-ui wrap">
+      <p class="cap" id="cap" aria-live="off"><span class="pin">${ico('pin','sm')}</span><span><span id="cap-a">${esc(t(BEATS[0].cap))}</span><small id="cap-b">${esc(t(BEATS[0].cap2))}</small></span></p>
+      <div class="reel-ctl"><div class="ticks" role="group" aria-label="Clips">${BEATS.map((b,i)=>`<button type="button" data-go="${i}" aria-label="${esc(t('hero.beat',{n:i+1}))}: ${esc(t(b.cap))}" class="${i===0?'on':''}"><span></span></button>`).join('')}</div>
+      <button class="pp" id="pp" type="button" aria-label="${esc(t(reel.paused?'hero.play':'hero.pause'))}">${ico(reel.paused?'play':'pause','sm')}</button></div>
+    </div>
+   </div>
+   <div class="roof" style="--below:var(--cobalt)" aria-hidden="true"></div>
+   <div class="band on-dark"><div class="wrap band-grid">
+     <div>
+       <h1 class="title">${esc(t('hero.title'))}<span class="zh" lang="zh-CN">留学山东</span></h1>
+       <p class="hero-sub">${esc(t('hero.sub'))}</p>
+     </div>
+     <form class="finder" id="finder" role="search" aria-label="${esc(t('f.find'))}">
+       ${finderFields('hf')}
+       <div class="finder-actions"><button class="btn btn-commit" type="submit">${ico('search','sm')}${esc(t('f.find'))}</button><a class="btn btn-ghost" href="#apply">${esc(t('f.apply'))}${ico('arrow','sm flip')}</a><span class="finder-note">${esc(t('f.note'))}</span></div>
+     </form>
+   </div></div>
+  </section>`;
+}
+function finderFields(p){
+  const f=S.filters;
+  const opt=(v,l,sel)=>`<option value="${v}" ${sel===v?'selected':''}>${esc(l)}</option>`;
+  return `<div class="fld"><label for="${p}-field">${esc(t('f.field'))}</label><select class="select" id="${p}-field" name="field">${opt('',t('f.anyField'),f.field)}${FIELDS.map(x=>opt(x,fldL(x),f.field)).join('')}</select></div>
+  <div class="fld"><label for="${p}-degree">${esc(t('f.degree'))}</label><select class="select" id="${p}-degree" name="degree">${opt('',t('f.any'),f.degree)}${DEGREES.map(x=>opt(x,degL(x),f.degree)).join('')}</select></div>
+  <div class="fld"><label for="${p}-city">${esc(t('f.city'))}</label><select class="select" id="${p}-city" name="city">${opt('',t('f.any'),f.city)}${CITIES.map(x=>opt(x,cityL(x),f.city)).join('')}</select></div>
+  <div class="fld"><label for="${p}-lang">${esc(t('f.lang'))}</label><select class="select" id="${p}-lang" name="lang">${opt('',t('f.any'),f.lang)}${['English','Chinese'].map(x=>opt(x,lngL(x),f.lang)).join('')}</select></div>`;
+}
+function initHero(){
+  clearTimeout(reel.timer);
+  const stage=$('#stage');if(!stage)return;
+  reel.els=$$('.beat',stage);
+  $$('video',stage).forEach(killOnError);
+  $$('.ticks button',stage).forEach(b=>b.onclick=()=>goBeat(+b.dataset.go,true));
+  $('#pp').onclick=()=>{reel.paused=!reel.paused;applyPause()};
+  stage.style.setProperty('--beat',reel.dur+'ms');
+  reel.i=0;preloadBeat(1);
+  const v0=reel.els[0].querySelector('video');
+  if(v0){if(reel.paused){v0.removeAttribute('autoplay');v0.pause()}else{const p=v0.play();if(p&&p.catch)p.catch(()=>{})}}
+  applyPause();
+  $('#finder').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);Object.assign(S.filters,{field:fd.get('field')||'',degree:fd.get('degree')||'',city:fd.get('city')||'',lang:fd.get('lang')||'',q:'',schol:false});location.hash='#universities'};
+  if(!initHero.done&&!RM){document.body.classList.add('intro');setTimeout(()=>document.body.classList.remove('intro'),2400);initHero.done=true}
+  if(heroIO)heroIO.disconnect();
+  heroIO=new IntersectionObserver(([en])=>{reel.visible=en.isIntersecting;const v=reel.els[reel.i]&&reel.els[reel.i].querySelector('video');if(v){if(en.isIntersecting&&!reel.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}},{threshold:.1});
+  heroIO.observe(stage);
+}
+let heroIO;
+function preloadBeat(i){const b=reel.els[i%reel.els.length];if(!b)return;const v=b.querySelector('video[data-src]');if(v&&!v.getAttribute('src')){v.src=v.dataset.src;v.preload='auto'}}
+function goBeat(n,manual){
+  const els=reel.els;if(!els.length)return;
+  const prev=els[reel.i];reel.i=(n+els.length)%els.length;const cur=els[reel.i];
+  if(prev!==cur){prev.classList.remove('on');const pv=prev.querySelector('video');if(pv)setTimeout(()=>pv.pause(),1400)}
+  cur.classList.add('on');
+  const v=cur.querySelector('video');if(v){if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src;try{v.currentTime=0}catch(e){}if(!reel.paused&&reel.visible!==false){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}
+  const kb=cur.querySelector('.kb');if(kb){kb.style.animation='none';kb.offsetHeight;kb.style.animation=''}
+  preloadBeat(reel.i+1);
+  const b=BEATS[reel.i];$('#cap-a').textContent=t(b.cap);$('#cap-b').textContent=t(b.cap2);
+  $$('.ticks button').forEach((x,j)=>{x.classList.toggle('on',j===reel.i);x.classList.toggle('done',j<reel.i);const s=x.querySelector('span');s.style.animation='none';s.offsetHeight;s.style.animation=''});
+  schedule();
+}
+function schedule(){clearTimeout(reel.timer);if(!reel.paused)reel.timer=setTimeout(()=>goBeat(reel.i+1),reel.dur)}
+function applyPause(){
+  const stage=$('#stage');if(!stage)return;stage.classList.toggle('paused',reel.paused);
+  const pp=$('#pp');pp.innerHTML=ico(reel.paused?'play':'pause','sm');pp.setAttribute('aria-label',t(reel.paused?'hero.play':'hero.pause'));
+  const v=reel.els[reel.i]&&reel.els[reel.i].querySelector('video');
+  if(v){if(reel.paused)v.pause();else{if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{})}}
+  if(reel.paused){clearTimeout(reel.timer);$$('.ticks button.on span').forEach(s=>s.style.animationPlayState='paused')}else{$$('.ticks button span').forEach(s=>s.style.animationPlayState='');schedule()}
+}
+
+/* ---------- HOME ---------- */
+function homeHTML(){
+  const qd=SMALL_CITIES;
+  return heroHTML()+`
+  <section class="sec" id="why" aria-labelledby="why-h"><div class="wrap">
+    <div class="sec-head"><div><h2 class="h2" id="why-h">${esc(t('sec.why'))}</h2><p class="lede">${esc(t('sec.whySub'))}</p></div><a class="link-arrow" href="#cities">${esc(t('nav.cities'))}${ico('arrow','sm')}</a></div>
+    <div class="cities-big">
+      <a class="city-feature" href="#cities" aria-label="${esc(t('viewCity',{city:cityL('qingdao')}))}">
+        ${vid(M.vQdCoast,{poster:M.iBeach2})}
+        <span class="city-tag">${esc(S.lang==='zh'?'青岛 · 航拍':'Qingdao, aerial')}</span>
+        <div class="body"><h3>${esc(cityL('qingdao'))}<span class="zh-tag" lang="zh-CN">青岛</span></h3>
+          <p class="hook">${esc(S.lang==='zh'?'红瓦绿树，碧海蓝天：中国的帆船之都。':'Red roofs, blue sea: China’s sailing city, host of the 2008 Olympic regatta.')}</p>
+          <p class="facts"><span>${ico('wallet','sm')}${esc(t('monthly'))}: <b class="num">RMB 2,500–4,000</b></span><span>${ico('plane','sm')}<b>~1h30</b> ${esc(t('toSeoul'))}</span></p>
+          <span class="link-arrow go">${esc(t('viewCity',{city:cityL('qingdao')}))}${ico('arrow','sm')}</span></div>
+      </a>
+      <a class="city-feature jn" href="#cities" aria-label="${esc(t('viewCity',{city:cityL('jinan')}))}">
+        <div class="kb" style="background-image:url('${M.iChaoran}')"></div><div class="kb kb2" style="background-image:url('${M.iBaotu}')"></div>
+        <span class="city-tag">${esc(S.lang==='zh'?'济南 · 大明湖 / 趵突泉':'Jinan, Daming Lake and Baotu Spring')}</span>
+        <div class="body"><h3>${esc(cityL('jinan'))}<span class="zh-tag" lang="zh-CN">济南</span></h3>
+          <p class="hook">${esc(S.lang==='zh'?'泉城：七十二名泉，一座省会。':'The City of Springs: 72 famous springs, one capital.')}</p>
+          <p class="facts"><span>${ico('wallet','sm')}${esc(t('monthly'))}: <b class="num">RMB 2,000–3,500</b></span><span>${ico('train','sm')}<b>~1h30</b> ${esc(t('toBeijing'))}</span></p>
+          <span class="link-arrow go">${esc(t('viewCity',{city:cityL('jinan')}))}${ico('arrow','sm')}</span></div>
+      </a>
+    </div>
+    <div class="cities-small">${qd.map(c=>`<a class="city-s" href="#cities">
+      <div class="ph ${c.img?'':'field'}">${c.img?`<img src="${c.img}" alt="${esc(L(c.name))}" loading="lazy" decoding="async" onerror="this.remove()">`:`<span lang="zh-CN">淄博</span>`}</div>
+      <h4>${esc(L(c.name))}<span class="zh-tag" lang="zh-CN">${c.name.zh}</span></h4><p>${esc(L(c.hook))}</p></a>`).join('')}</div>
+  </div></section>
+
+  <div class="roof" style="--below:var(--cobalt)" aria-hidden="true"></div>
+  <section class="sec sea on-dark" id="unis" aria-labelledby="unis-h" style="padding-top:clamp(48px,7vw,96px)"><div class="wrap">
+    <div class="sec-head"><div><h2 class="h2" id="unis-h">${esc(t('sec.unis'))}</h2><p class="lede">${esc(t('sec.unisSub'))}</p></div><a class="link-arrow" href="#universities">${esc(t('allUnis'))}${ico('arrow','sm')}</a></div>
+    <div class="billing">${['ouc','sdu'].map(id=>{const u=UNIS[id];return `<a class="headliner" href="#${id}">
+      <img src="${u.img}" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+      <div class="body"><p class="cn" lang="zh-CN">${u.cn}</p><h3>${esc(L(u.name))}</h3>
+      <p style="margin-top:8px;color:var(--on-sea);max-width:46ch">${esc(L(u.tagline))}</p>
+      <div class="meta"><span class="chip live">${ico('check','sm')}${esc(t('live'))}</span><span class="chip">${esc(cityL(u.city))}</span><span class="chip">${esc(L(u.status))}</span><span class="chip">${esc(t('uni.founded'))} ${u.founded}</span></div>
+      <div class="row"><span class="link-arrow">${esc(t('viewUni'))}${ico('arrow','sm')}</span><span style="font-size:.88rem;color:var(--on-sea)">${PROGRAMS.filter(p=>p.uni===id).length} ${esc(S.lang==='zh'?'个示意项目':'illustrative programs')}</span></div></div></a>`}).join('')}</div>
+    <div class="lineup">
+      <div class="lineup-head"><h3>${esc(t('soon'))}</h3><span class="illus" style="color:var(--on-sea)">${esc(S.lang==='zh'?'按城市列出，非排名':'Listed for illustration, not a ranking')}</span></div>
+      <ol>${SOON.map(s=>`<li><b>${esc(S.lang==='zh'?s[0]:s[1])}</b><span>${esc(S.lang==='zh'?s[3]:s[2])}</span></li>`).join('')}</ol>
+      <p class="more num">+ 82 ${esc(S.lang==='zh'?'所':'more')}<small>${esc(S.lang==='zh'?'山东共有 105 所高校招收国际学生（2026 年中国国际教育年会数据）。':'105 Shandong universities enrol international students (China Annual Conference for International Education, 2026).')}</small></p>
+    </div>
+  </div></section>
+
+  <section class="sec ink-field on-dark" id="life" aria-labelledby="life-h"><div class="wrap">
+    <div class="sec-head"><div><h2 class="h2" id="life-h">${esc(t('sec.life'))}${S.lang!=='zh'?'<span class="zh-tag" lang="zh-CN">学生风采</span>':''}</h2><p class="lede">${esc(t('sec.lifeSub'))}</p></div></div>
+    <div class="reels" tabindex="0" aria-label="${esc(t('sec.life'))}">${REELS.map(r=>reelHTML(r)).join('')}</div>
+    <p class="reels-note">${esc(S.lang==='zh'?'视频为示意素材（非山东实拍的已在页脚注明）。':'Clips are stand-in footage; non-Shandong footage is labelled in the credits.')}</p>
+  </div></section>
+
+  <section class="sec" id="events" aria-labelledby="ev-h"><div class="wrap">
+    <div class="sec-head"><div><h2 class="h2" id="ev-h">${esc(t('sec.events'))}${S.lang!=='zh'?'<span class="zh-tag" lang="zh-CN">文化活动</span>':''}</h2><p class="lede">${esc(t('sec.eventsSub'))}</p></div></div>
+    <div class="events-grid">
+      <div class="ev-media">${vid(M.vCallig)}<span class="cap2">${esc(S.lang==='zh'?'书法 · 示意素材':'Calligraphy · stand-in footage')}</span></div>
+      <ol class="ev-list">${EVENTS.map(e=>`<li class="ev"><div class="d">${e.d==='—'?`<b class="mo">${esc(L(e.m))}</b><span class="num">${e.y}</span>`:`<b class="num">${e.d}</b><span>${esc(L(e.m))} ${e.y}</span>`}</div><div><h4>${esc(L(e.t))}</h4><p>${esc(L(e.s))}</p></div><span class="where">${ico('pin','sm')}${esc(L(e.city))}${e.tag==='planned'?` <span class="chip sea">${esc(t('planned'))}</span>`:''}</span></li>`).join('')}</ol>
+    </div>
+  </div></section>
+
+  <section class="sec plaster-2" id="scholar" aria-labelledby="sch-h"><div class="wrap">
+    <div class="sec-head"><div><h2 class="h2" id="sch-h">${esc(t('sec.scholar'))}<span class="zh-tag" lang="zh-CN">${S.lang==='zh'?'':'奖学金'}</span></h2><p class="lede">${esc(t('sec.scholarSub'))}</p></div><a class="link-arrow" href="#scholarships">${esc(t('seeAll'))}${ico('arrow','sm')}</a></div>
+    ${scholarHTML(3)}
+  </div></section>
+
+  <div class="roof up" style="background:linear-gradient(var(--terra) 3px,var(--plaster-2) 3px)" aria-hidden="true"></div>
+  <section class="sec terra-field on-dark friends" id="friends" aria-labelledby="fr-h" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
+    <h2 class="sr" id="fr-h">${esc(t('sec.friends'))}</h2>
+    <div class="big-wrap"><p class="big" lang="zh-CN" aria-hidden="true">有朋自远方来</p></div>
+    <p class="quote">${esc(t('friends.quote'))}</p>
+    <p style="margin-top:10px;opacity:.9">${esc(t('friends.cite'))}</p>
+    <div class="friends-grid">
+      <div><p class="body">${esc(t('friends.body'))}</p>
+        <div class="hash"><span>#FriendsFromAfar</span><span lang="zh-CN">#有朋自远方来</span><span>#StudyInShandong</span><span lang="zh-CN">#留学山东</span></div>
+        <p class="body" style="margin-top:20px">${esc(t('friends.amb'))}</p></div>
+      <div><h3 style="font-size:1.1rem;font-family:var(--body);font-weight:700;opacity:.85">${esc(t('friends.series'))}</h3>
+        <ul class="series"><li><b>72 Hours in Qingdao</b><span>${esc(S.lang==='zh'?'首播：全球发布会':'Premieres at launch')}</span></li><li><b>Jinan: 72 Hours, 72 Springs</b><span>${esc(S.lang==='zh'?'2027 年 1 月':'Jan 2027')}</span></li><li><b>My Shandong Life</b><span>${esc(S.lang==='zh'?'每月两集':'2 episodes a month')}</span></li><li><b lang="zh-CN">有朋自远方来</b><span>${esc(S.lang==='zh'?'文化系列 12 集':'Culture series, 12 episodes')}</span></li></ul></div>
+    </div>
+  </div></section>`;
+}
+function reelHTML(r){
+  return `<figure class="reel" style="margin:0">${vid(r.src)}<span class="syn">${esc(t('syn'))}</span><figcaption class="rb"><q>${esc(L(r.q))}</q><p class="who">${esc(L(r.who))} · ${esc(UNIS[r.uni].short)}</p></figcaption></figure>`;
+}
+
+/* scholarships ledger */
+function scholarHTML(limit){
+  const list=limit?SCHOLARSHIPS.slice(0,limit):SCHOLARSHIPS;
+  const n=SCHOLARSHIPS.filter(schMatch).length;
+  return `<div class="sch-wrap" data-limit="${limit||0}"><div class="sch-filter" role="group" aria-label="${esc(t('sch.level'))}">
+    <div class="seg">${['',...DEGREES].map(d=>`<button type="button" data-sl="${d}" aria-pressed="${S.schLevel===d}">${esc(d?degL(d):t('sch.all'))}</button>`).join('')}</div>
+    <button type="button" class="toggle" data-ss aria-pressed="${S.schSister}">${S.schSister?ico('check','sm'):''}${esc(t('sch.sister'))}</button>
+    <span class="illus num" aria-live="polite">${esc(t('sch.match',{n}))}</span></div>
+  <div class="ledger">${list.map(s=>`<article class="sch ${schMatch(s)?'':'dim'}">
+    <div><h3>${esc(L(s.name))}</h3>${S.lang!=='zh'?`<p class="cn" lang="zh-CN">${s.cn}</p>`:''}<p class="amt" style="margin-top:10px">${esc(L(s.amt))}</p></div>
+    <div><p class="hint" style="font-weight:700;color:var(--ink)">${esc(t('sch.covers'))}</p><ul>${L(s.covers).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="how"><b>${esc(t('sch.how'))}</b>${esc(L(s.how))}</div></article>`).join('')}</div></div>`;
+}
+function schMatch(s){if(S.schLevel&&!s.levels.includes(S.schLevel))return false;if(s.sister&&!S.schSister&&S.schTouched)return false;return true}
+function wireScholar(root,limit){
+  if(!root)return;
+  root.onclick=e=>{const a=e.target.closest('[data-sl]'),b=e.target.closest('[data-ss]');if(!a&&!b)return;S.schTouched=true;if(a)S.schLevel=a.dataset.sl;if(b)S.schSister=!S.schSister;const focusSel=a?`[data-sl="${a.dataset.sl}"]`:'[data-ss]';const w=root.querySelector('.sch-wrap');w.outerHTML=scholarHTML(limit);const f=root.querySelector(focusSel);if(f)f.focus()};
+}
+
+/* ---------- DIRECTORY ---------- */
+function dirHTML(){
+  const f=S.filters;
+  return `<div class="page-top"></div>
+  <header class="phead on-dark"><div class="wrap"><h1>${esc(t('sec.directory'))}</h1><p>${esc(t('sec.unisSub'))}</p></div></header>
+  <div class="roof" style="--below:var(--plaster)" aria-hidden="true"></div>
+  <div class="dir-bar"><div class="wrap"><form class="dir-filters" id="dirf" role="search" aria-label="${esc(t('dir.search'))}" onsubmit="return false">
+    <div class="fld"><label for="df-q">${esc(t('dir.search'))}</label><input class="input" id="df-q" name="q" type="search" value="${esc(f.q)}" placeholder="${esc(S.lang==='zh'?'例如：海洋、医学、数学':'e.g. marine, medicine, maths')}" autocomplete="off"></div>
+    ${finderFields('df')}
+    <label class="check"><input type="checkbox" name="schol" ${f.schol?'checked':''}>${esc(t('dir.schol'))}</label>
+  </form></div></div>
+  <section class="wrap" style="padding-bottom:80px"><div id="dir-results"></div>
+    <div style="margin-top:56px"><h2 class="h3" style="margin-top:0">${esc(t('soon'))}</h2><p class="lede" style="margin-top:6px">${esc(S.lang==='zh'?'这些高校将陆续接入同一份通用申请。':'These universities join the same common application over 2027.')}</p>
+    <ol style="list-style:none;padding:0;margin:16px 0 0;columns:3 240px;column-gap:32px">${SOON.map(s=>`<li style="break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px"><span>${esc(S.lang==='zh'?s[0]:s[1])}</span><span class="hint">${esc(S.lang==='zh'?s[3]:s[2])}</span></li>`).join('')}</ol></div>
+  </section>`;
+}
+function progMatch(p){const f=S.filters;if(f.field&&p.field!==f.field)return false;if(f.degree&&p.degree!==f.degree)return false;if(f.city&&p.city!==f.city)return false;if(f.lang&&p.lang!==f.lang)return false;if(f.schol&&!p.schol.length)return false;if(f.q){const q=f.q.toLowerCase();const hay=[p.name.en,p.name.zh,uniName(p.uni),UNIS[p.uni].name.en,fldL(p.field),p.field].join(' ').toLowerCase();if(!hay.includes(q))return false}return true}
+function progRows(list,showUni=true){
+  return `<table class="prog-table"><caption class="sr">${esc(t('sec.directory'))}</caption><thead><tr><th scope="col">${esc(t('th.program'))}</th>${showUni?`<th scope="col">${esc(t('th.uni'))}</th>`:''}<th scope="col">${esc(t('th.degree'))}</th><th scope="col">${esc(t('th.lang'))}</th><th scope="col">${esc(t('th.dur'))}</th><th scope="col" style="text-align:end">${esc(t('th.fee'))}</th><th scope="col">${esc(t('th.deadline'))}</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>
+  ${list.map(p=>`<tr><td class="pn" data-k="${esc(t('th.program'))}">${esc(L(p.name))}<small>${esc(fldL(p.field))}${p.schol.length?' · '+esc(t('dir.schol')):''}</small></td>${showUni?`<td data-k="${esc(t('th.uni'))}"><a href="#${p.uni}">${esc(UNIS[p.uni].short)}</a> · ${esc(cityL(p.city))}</td>`:''}<td data-k="${esc(t('th.degree'))}">${esc(degL(p.degree))}</td><td data-k="${esc(t('th.lang'))}">${esc(lngL(p.lang))}</td><td class="num" data-k="${esc(t('th.dur'))}">${esc(durL(p.dur))}</td><td class="num" data-k="${esc(t('th.fee'))}" style="text-align:end">${fmt(p.fee)}</td><td class="num" data-k="${esc(t('th.deadline'))}">${p.deadline}</td><td class="acts-td"><div class="acts">${showUni?`<a class="btn btn-quiet btn-sm" href="#${p.uni}">${esc(t('dir.view'))}</a>`:''}<button class="btn btn-commit btn-sm" type="button" data-apply="${p.id}">${esc(t('dir.apply'))}</button></div></td></tr>`).join('')}
+  </tbody></table>`;
+}
+function renderDirResults(){
+  const list=PROGRAMS.filter(progMatch);const host=$('#dir-results');if(!host)return;
+  host.innerHTML=`<div class="dir-count"><b class="num" aria-live="polite">${esc(t('dir.count',{n:list.length}))}</b><span class="illus">${ico('spark','sm')}${esc(t('dir.illus'))}</span></div>`+
+  (list.length?progRows(list):`<div class="empty"><h3>${esc(t('dir.empty'))}</h3><p>${esc(t('dir.emptyHint'))}</p><button class="btn btn-quiet" type="button" id="dir-clear" style="margin-top:16px">${esc(t('dir.clear'))}</button></div>`);
+  const c=$('#dir-clear');if(c)c.onclick=()=>{S.filters={q:'',field:'',degree:'',city:'',lang:'',schol:false};render()};
+}
+function wireDir(){
+  const form=$('#dirf');
+  const upd=()=>{const fd=new FormData(form);S.filters={q:(fd.get('q')||'').trim(),field:fd.get('field')||'',degree:fd.get('degree')||'',city:fd.get('city')||'',lang:fd.get('lang')||'',schol:!!fd.get('schol')};renderDirResults()};
+  form.addEventListener('input',upd);form.addEventListener('change',upd);
+  renderDirResults();
+}
+
+/* ---------- UNIVERSITY PAGE ---------- */
+function uniHTML(id){
+  const u=UNIS[id];const progs=PROGRAMS.filter(p=>p.uni===id);
+  return `<section class="uhero on-dark">
+    ${u.video?vid(u.video,{poster:u.poster}):''}${!u.video?`<img src="${u.img}" alt="">`:''}
+    ${u.standIn?`<span class="stand">${esc(S.lang==='zh'?'校园视频为示意素材':'Campus clip is stand-in footage')}</span>`:''}
+    <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="#home">${esc(t('nav.home'))}</a>/<a href="#universities">${esc(t('nav.unis'))}</a>/<span aria-current="page">${esc(u.short)}</span></nav>
+      <p class="cn" lang="zh-CN">${u.cn}</p><h1>${esc(L(u.name))}</h1><p style="margin-top:10px;max-width:56ch;color:var(--on-sea)">${esc(L(u.tagline))}</p>
+      <div class="row"><a class="btn btn-commit" href="#apply" data-applyuni="${id}">${esc(t('uni.apply',{uni:u.short}))}</a><a class="btn btn-ghost" href="#brochure">${esc(t('uni.brochure'))}</a><span class="chip live">${ico('check','sm')}${esc(t('live'))}</span></div></div>
+  </section>
+  <div class="roof" style="--below:var(--plaster)" aria-hidden="true"></div>
+  <section class="wrap" style="padding-top:clamp(36px,5vw,64px)">
+    <h2 class="sr">${esc(t('uni.facts'))}</h2>
+    <dl class="kfacts">
+      <div><dt>${esc(t('uni.city'))}</dt><dd>${esc(cityL(u.city))}</dd></div>
+      <div><dt>${esc(t('uni.founded'))}</dt><dd class="num">${u.founded}</dd></div>
+      <div><dt>${esc(t('uni.status'))}</dt><dd>${esc(L(u.status))}</dd></div>
+      <div><dt>${esc(t('uni.campuses'))}</dt><dd>${esc(L(u.campuses))}</dd></div>
+      <div><dt>${esc(t('uni.known'))}</dt><dd style="font-size:1.1rem">${esc(L(u.known))}</dd></div>
+    </dl>
+    <article class="brochure" id="brochure" aria-labelledby="bro-h">
+      <div class="bro-head on-dark"><div><h2 id="bro-h">${esc(t('uni.brochure'))}</h2><p class="cn" lang="zh-CN">${u.cn} 2027 年国际学生招生简章</p></div><button class="btn btn-ghost" type="button" id="dl-pdf">${ico('download','sm')}${esc(t('uni.download'))}</button></div>
+      <div class="tabs" role="tablist" aria-label="${esc(t('uni.brochure'))}">${[['prog','uni.tabProg'],['req','uni.tabReq'],['fees','uni.tabFees'],['how','uni.tabHow']].map(([k,l])=>`<button role="tab" type="button" id="tab-${k}" aria-controls="tp-${k}" aria-selected="${S.uniTab===k}" tabindex="${S.uniTab===k?0:-1}" data-tab="${k}">${esc(t(l))}</button>`).join('')}</div>
+      <div class="tabpanel" role="tabpanel" id="tp-${S.uniTab}" aria-labelledby="tab-${S.uniTab}" tabindex="0">${tabBody(id,S.uniTab,progs)}</div>
+    </article>
+  </section>
+  <section class="sec" aria-labelledby="st-h"><div class="wrap">
+    <div class="sec-head"><div><h2 class="h2" id="st-h">${esc(t('uni.stories'))}${S.lang!=='zh'?'<span class="zh-tag" lang="zh-CN">学生风采</span>':''}</h2><p class="lede">${esc(S.lang==='zh'?'学生口述为合成示意内容。':'Student captions are synthetic placeholders.')}</p></div></div>
+    <div class="reels">${u.stories.map(i=>reelHTML(REELS[i])).join('')}</div>
+  </div></section>
+  <section class="sec plaster-2" style="padding-block:clamp(56px,7vw,96px)"><div class="wrap two-col">
+    <div><h2 class="h2">${esc(t('uni.culture'))}${S.lang!=='zh'?'<span class="zh-tag" lang="zh-CN">文化活动</span>':''}</h2>
+      <ul class="mini-ev" style="margin-top:22px">${u.culture.map(c=>`<li><span class="d">${esc(L(c.d))}</span><div><b>${esc(L(c.t))}</b><span>${esc(L(c.s))}</span></div></li>`).join('')}</ul></div>
+    <div><h2 class="h2">${esc(t('uni.campus'))}</h2>
+      <div class="gallery" style="margin-top:22px">${u.gallery.slice(0,5).map((g,i)=>i<5?`<figure><img src="${g.img}" alt="${esc(L(g.c))}" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>${esc(L(g.c))}</figcaption></figure>`:'').join('')}</div></div>
+  </div></section>
+`;
+}
+function tabBody(id,tab,progs){
+  const zh=S.lang==='zh';
+  if(tab==='prog')return `<p class="illus" style="margin-bottom:12px">${ico('spark','sm')}${esc(t('dir.illus'))}</p>`+progRows(progs,false);
+  if(tab==='req')return `<div class="req-grid">
+    <div><h4>${esc(degL('Bachelor'))}</h4><ul>${(zh?['持有效普通护照的非中国籍公民，身体健康','高中毕业，18 岁以上','中文授课：HSK 4 级；英文授课：雅思 6.0 / 托福 80','2026 年起部分奖学金需 CSCA 成绩']:['Non-Chinese citizen with a valid ordinary passport, in good health','Senior high school graduate, aged 18 or over','Chinese-taught: HSK 4. English-taught: IELTS 6.0 / TOEFL 80','Some scholarships need a CSCA result from 2026']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h4>${esc(degL('Master'))}</h4><ul>${(zh?['学士学位','中文授课：HSK 5 级；英文授课：雅思 6.0 / 托福 80','两封推荐信','学习计划（800 字以上）']:['Bachelor’s degree','Chinese-taught: HSK 5. English-taught: IELTS 6.0 / TOEFL 80','Two recommendation letters','Study plan (800 words or more)']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h4>${esc(degL('PhD'))}</h4><ul>${(zh?['硕士学位','两封副教授及以上职称推荐信','研究计划','导师接收意向（建议）']:['Master’s degree','Two letters from associate professors or above','Research proposal','Supervisor acceptance letter (recommended)']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  </div><p class="illus" style="margin-top:20px">${ico('spark','sm')}${esc(zh?'示意要求，以学校正式简章为准。':'Illustrative requirements; the university’s official brochure prevails.')}</p>`;
+  if(tab==='fees')return `<div class="two-col"><dl class="kv" style="margin-top:0">
+    <dt>${esc(zh?'申请费':'Application fee')}</dt><dd class="num">RMB 600</dd>
+    <dt>${esc(zh?'学费（本科）':'Tuition, bachelor’s')}</dt><dd class="num">RMB 22,000–45,000 / ${esc(zh?'年':'yr')}</dd>
+    <dt>${esc(zh?'学费（硕士）':'Tuition, master’s')}</dt><dd class="num">RMB 25,000–30,000 / ${esc(zh?'年':'yr')}</dd>
+    <dt>${esc(zh?'学费（博士）':'Tuition, PhD')}</dt><dd class="num">RMB 33,000–38,000 / ${esc(zh?'年':'yr')}</dd>
+    <dt>${esc(zh?'综合保险':'Comprehensive insurance')}</dt><dd class="num">RMB 800 / ${esc(zh?'年':'yr')}</dd></dl>
+    <dl class="kv" style="margin-top:0">
+    <dt>${esc(zh?'双人间':'Double room, on campus')}</dt><dd class="num">RMB 6,000–8,000 / ${esc(zh?'年':'yr')}</dd>
+    <dt>${esc(zh?'单人间':'Single room, on campus')}</dt><dd class="num">RMB 12,000–15,000 / ${esc(zh?'年':'yr')}</dd>
+    <dt>${esc(zh?'每月生活费':'Living cost / month')}</dt><dd class="num">RMB ${id==='ouc'?'2,500–4,000':'2,000–3,500'}</dd>
+    <dt>${esc(zh?'居留许可':'Residence permit')}</dt><dd>${esc(zh?'抵达后 30 日内办理':'Within 30 days of arrival')}</dd></dl></div>
+    <p class="illus" style="margin-top:16px">${ico('spark','sm')}${esc(zh?'示意费用，参考山东高校常见收费区间。':'Illustrative fees within typical Shandong ranges.')}</p>`;
+  return `<ol class="steps-list">${(zh?[['在“留学山东”提交通用申请','一份表格，最多三个项目，材料可分批上传。'],['大学审核','国际学生办公室审核材料，必要时安排线上面试。'],['录取','获得录取通知书和 JW202 表。'],['签证','在中国使领馆申请 X1 学习签证。'],['报到','抵达报到，30 日内办理居留许可。']]:[['Submit the common application on Study in Shandong','One form, up to three programs; documents can follow.'],['University review','The international office reviews your file and may book an online interview.'],['Admission','Receive your Admission Notice and JW202 form.'],['Visa','Apply for an X1 study visa at a Chinese embassy or consulate.'],['Arrival','Register on campus and apply for a residence permit within 30 days.']]).map(s=>`<li><b>${esc(s[0])}</b><br>${esc(s[1])}</li>`).join('')}</ol>
+    <a class="btn btn-commit" href="#apply" data-applyuni="${id}" style="margin-top:16px">${esc(t('uni.apply',{uni:UNIS[id].short}))}</a>`;
+}
+function wireUni(id){
+  const tl=$('.tabs');
+  const sel=k=>{S.uniTab=k;$$('[role=tab]',tl).forEach(b=>{const on=b.dataset.tab===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});const p=$('.tabpanel');p.id='tp-'+k;p.setAttribute('aria-labelledby','tab-'+k);p.innerHTML=tabBody(id,k,PROGRAMS.filter(x=>x.uni===id))};
+  tl.onclick=e=>{const b=e.target.closest('[role=tab]');if(b)sel(b.dataset.tab)};
+  tl.onkeydown=e=>{const tabs=$$('[role=tab]',tl);let i=tabs.findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const dir=(e.key==='ArrowRight')!==(S.lang==='ar')?1:-1;i=(i+dir+tabs.length)%tabs.length;sel(tabs[i].dataset.tab);tabs[i].focus()}};
+  $('#dl-pdf').onclick=()=>toast(t('toast.pdf'),'download');
+}
+
+/* ---------- CITIES ---------- */
+function citiesHTML(){
+  const zh=S.lang==='zh';
+  const rc=(lab,a,b,ref)=>`<div class="rc-row"><span class="lab">${esc(lab)}</span><div class="rc-track"><span class="rc-bar ${ref?'ref':''}" style="inset-inline-start:${a/7500*100}%;width:${(b-a)/7500*100}%"></span><span class="rc-val num ${b>5000?'in':''}" style="${b>5000?`inset-inline-end:${100-b/7500*100}%`:`inset-inline-start:${b/7500*100}%`}">${fmt(a)}–${fmt(b)}</span></div></div>`;
+  const city=(k,media,title,cn,hook,saying,hooks,kv,dir)=>`<section class="sec" id="c-${k}" style="${dir?'background:var(--plaster-2)':''}"><div class="wrap city-deep">
+    <div class="media" style="${dir?'order:2':''}">${media}</div>
+    <div><h2>${esc(title)}<span class="zh-tag" lang="zh-CN">${cn}</span></h2><p class="lede" style="font-size:1.2rem">${esc(hook)}</p>
+      ${saying?`<p class="saying" lang="zh-CN">${saying}<small>${esc(zh?'':'“Lotus on four sides, willows on three; mountains across the city, and half the city a lake.”')}</small></p>`:''}
+      <ul class="hooks">${hooks.map(h=>`<li>${ico(h[0])}<span>${esc(h[1])}</span></li>`).join('')}</ul>
+      <h3 class="h3">${esc(zh?'费用与交通':'Costs and getting around')}</h3>
+      <dl class="kv">${kv.map(x=>`<dt>${esc(x[0])}</dt><dd class="num">${esc(x[1])}</dd>`).join('')}</dl>
+      <p class="illus" style="margin-top:10px">${esc(t('indicative'))}</p>
+    </div></div></section>`;
+  return `<div class="page-top"></div><header class="phead on-dark"><div class="wrap"><h1>${esc(t('cities.title'))}</h1><p>${esc(t('cities.sub'))}</p></div></header>
+  <div class="roof" style="--below:var(--plaster)" aria-hidden="true"></div>`+
+  city('qingdao',vid(M.vQdSkyline,{poster:M.iZhanqiao}),cityL('qingdao'),'青岛',zh?'黄海遇见红瓦。':'Where the Yellow Sea meets red roofs.',null,
+    zh?[['home','1898–1914 年德租时期留下的红瓦老城、八大关别墅区、圣弥厄尔大教堂，以及 1892 年建成的栈桥。'],['wave','2008 年北京奥运会帆船比赛举办地，“帆船之都”。'],['mountain','崂山：从海上拔地而起的道教名山。'],['flag','2018 年上合组织峰会举办地；2017 年联合国教科文组织“电影之都”。'],['spark','青岛啤酒创立于 1903 年；国际啤酒节自 1991 年举办。']]
+      :[['home','A red-roofed old town from the German-leased era (1898–1914): the Badaguan villa district, St Michael’s Cathedral, and Zhanqiao Pier, built in 1892.'],['wave','Host of the 2008 Olympic sailing regatta: the city calls itself China’s Sailing City.'],['mountain','Laoshan, a Taoist sacred mountain that rises straight out of the sea.'],['flag','Host of the 2018 SCO Summit; UNESCO Creative City of Film since 2017.'],['spark','Tsingtao Brewery was founded in 1903; the International Beer Festival has run since 1991.']],
+    [[t('monthly'),'RMB 2,500–4,000'],[zh?'高铁至济南':'High-speed rail to Jinan','1h30–2h'],[zh?'高铁至北京':'High-speed rail to Beijing','~3h'],[zh?'航班至首尔':'Flight to Seoul','~1h30'],[zh?'航班至东京':'Flight to Tokyo','~2h30']],false)+
+  city('jinan',`<div class="kb" style="background-image:url('${M.iBaotu}')"></div>`,cityL('jinan'),'济南',zh?'泉城：一座流动的省会。':'The City of Springs: a capital that flows.','四面荷花三面柳，一城山色半城湖',
+    zh?[['drop','七十二名泉，趵突泉被誉为“天下第一泉”。'],['wave','大明湖在城中，千佛山在城南。'],['train','高铁至北京约 1.5 小时，至上海约 3–3.5 小时。'],['cap','山东大学主校区所在地，省会城市，生活成本属二线水平。']]
+      :[['drop','72 famous springs. Baotu Spring is called “the No. 1 spring under heaven”.'],['wave','Daming Lake sits in the city; Qianfo (Thousand-Buddha) Mountain rises to the south.'],['train','About 1h30 to Beijing and 3–3h30 to Shanghai by high-speed rail.'],['cap','Home of Shandong University’s main campus: a provincial capital at second-tier prices.']],
+    [[t('monthly'),'RMB 2,000–3,500'],[zh?'高铁至北京':'High-speed rail to Beijing','~1h30'],[zh?'高铁至上海':'High-speed rail to Shanghai','3h–3h30'],[zh?'高铁至青岛':'High-speed rail to Qingdao','1h30–2h']],true)+
+  `<section class="sec" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap">
+    <h2 class="h2">${esc(zh?'每月生活费对比':'Monthly living costs, compared')}</h2><p class="lede">${esc(zh?'不含学费，单位：人民币。参考区间。':'Excluding tuition, in RMB. Indicative ranges.')}</p>
+    <div class="range-chart" role="img" aria-label="${esc(zh?'青岛 2,500–4,000，济南 2,000–3,500，烟台和威海 1,800–3,000，北京和上海 4,000–7,000':'Qingdao 2,500–4,000; Jinan 2,000–3,500; Yantai and Weihai 1,800–3,000; Beijing and Shanghai 4,000–7,000')}">
+      ${rc(cityL('qingdao'),2500,4000)}${rc(cityL('jinan'),2000,3500)}${rc(zh?'烟台 / 威海':'Yantai / Weihai',1800,3000)}${rc(zh?'北京 / 上海（参照）':'Beijing / Shanghai (reference)',4000,7000,true)}
+      <div class="rc-axis num" aria-hidden="true"><span>0</span><span>2,500</span><span>5,000</span><span>7,500</span></div>
+    </div>
+    <h2 class="h2" style="margin-top:clamp(56px,7vw,96px)">${esc(zh?'更多山东城市':'More of Shandong')}</h2>
+    <div class="cities-small" style="margin-top:24px">${SMALL_CITIES.map(c=>`<div class="city-s"><div class="ph ${c.img?'':'field'}">${c.img?`<img src="${c.img}" alt="${esc(L(c.name))}" loading="lazy" decoding="async" onerror="this.remove()">`:'<span lang="zh-CN">淄博</span>'}</div><h4>${esc(L(c.name))}<span class="zh-tag" lang="zh-CN">${c.name.zh}</span></h4><p>${esc(L(c.hook))}</p></div>`).join('')}</div>
+  </div></section>`;
+}
+
+/* ---------- SCHOLARSHIPS PAGE ---------- */
+function scholarPageHTML(){
+  return `<div class="page-top"></div><header class="phead on-dark"><div class="wrap"><h1>${esc(t('sec.scholar'))}<span class="zh-tag" lang="zh-CN">${S.lang==='zh'?'':'奖学金'}</span></h1><p>${esc(t('sec.scholarSub'))}</p></div></header>
+  <div class="roof" style="--below:var(--plaster)" aria-hidden="true"></div>
+  <section class="sec" style="padding-top:clamp(36px,5vw,64px)"><div class="wrap" id="sch-host">${scholarHTML(0)}
+  <p class="src">${esc(S.lang==='zh'?'来源：济南大学山东省政府奖学金页面；山东省外办友城奖学金通知；山东大学国际学生网站。':'Sources: University of Jinan Provincial Scholarship page; Shandong Foreign Affairs Office Sister-City Scholarship notice; Shandong University international student site.')}</p>
+  <a class="btn btn-commit" href="#apply" style="margin-top:28px">${esc(t('f.apply'))}</a></div></section>`;
+}
+
+/* ---------- APPLY ---------- */
+const blankApp=()=>({step:1,f:{name:'',email:'',country:'',dob:'',ref:'',level:'',inst:'',gpa:'',engTest:'',engScore:'',hsk:'',schol:false,scholType:''},progs:[],docs:{},consent:{},errors:{}});
+let A=store.get('sis.draft',null)||blankApp();
+A.errors={};
+const saveDraft=()=>{const c=Object.assign({},A);delete c.errors;store.set('sis.draft',c)};
+function applyHTML(){
+  return `<div class="page-top"></div><header class="phead on-dark" style="padding-bottom:28px"><div class="wrap"><h1>${esc(t('a.title'))}</h1><p>${esc(t('a.sub'))}</p></div></header>
+  <div class="roof" style="--below:var(--plaster)" aria-hidden="true"></div>
+  <div class="wrap apply-wrap"><div>
+    <ol class="stepper" aria-label="Progress">${[1,2,3,4,5].map(n=>`<li class="${n<A.step?'done':n===A.step?'cur':''}" ${n===A.step?'aria-current="step"':''}><span><span class="n">${n}</span> <span class="t">${esc(t('a.s'+n))}</span></span></li>`).join('')}</ol>
+    <form class="card" id="af" novalidate>${stepHTML()}</form></div>
+    <aside class="aside">
+      <div class="box on-dark"><h3>${esc(t('a.aside'))}</h3><ul><li>${ico('file','sm')}${esc(t('a.aside1'))}</li><li>${ico('mail','sm')}${esc(t('a.aside2'))}</li><li>${ico('clock','sm')}${esc(t('a.aside3'))}</li></ul>
+        <button class="btn btn-ghost prefill" type="button" id="prefill" style="margin-top:16px">${ico('spark','sm')}${esc(t('a.prefill'))}</button></div>
+      ${A.progs.length?`<div class="selected-mini"><h4>${esc(t('a.yourPicks'))}</h4><ol>${A.progs.map(id=>{const p=progById(id);return p?`<li>${esc(L(p.name))} · ${esc(UNIS[p.uni].short)}</li>`:''}).join('')}</ol></div>`:''}
+    </aside></div>`;
+}
+function fieldHTML(k,label,type='text',opts){
+  const v=A.f[k]||'';const err=A.errors[k];const id='a-'+k;
+  const ctl=type==='select'?`<select class="select" id="${id}" name="${k}" ${err?'aria-invalid="true"':''} aria-describedby="${id}-e">${opts.map(o=>`<option value="${esc(o[0])}" ${v===o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`
+    :`<input class="input" id="${id}" name="${k}" type="${type}" value="${esc(v)}" ${err?'aria-invalid="true"':''} aria-describedby="${id}-e" ${type==='email'?'autocomplete="email" inputmode="email"':''} ${k==='name'?'autocomplete="name"':''} ${k==='dob'?'autocomplete="bday" max="2010-12-31"':''}>`;
+  return `<div class="fld"><label for="${id}">${esc(label)}</label>${ctl}<span id="${id}-e" class="err" ${err?'':'hidden'}>${err?ico('x','sm')+esc(err):''}</span></div>`;
+}
+function stepHTML(){
+  const s=A.step;
+  const nav=(next)=>`<div class="form-nav">${s>1?`<button class="btn btn-quiet" type="button" data-nav="back">${ico('back','sm flip')}${esc(t('a.back'))}</button>`:'<span></span>'}${next}</div>`;
+  const errTop=Object.keys(A.errors).length?`<p class="err" role="alert" style="margin-top:14px">${esc(A.errors._||t('e.fix'))}</p>`:'';
+  if(s===1)return `<h2>${esc(t('a.s1'))}</h2>${errTop}<div class="form-grid">
+    <div class="full">${fieldHTML('name',t('a.name'))}</div>${fieldHTML('email',t('a.email'),'email')}
+    ${fieldHTML('country',t('a.nat'),'select',[['',S.lang==='zh'?'请选择':'Select…'],...COUNTRIES.map(c=>[c[0],c[1]])])}
+    ${fieldHTML('dob',t('a.dob'),'date')}
+    <div>${fieldHTML('ref',t('a.ref'))}<p class="hint" style="margin-top:4px">${esc(t('a.refHint'))}</p></div></div>`+nav(`<button class="btn btn-sea" type="submit">${esc(t('a.next'))}${ico('arrow','sm flip')}</button>`);
+  if(s===2)return `<h2>${esc(t('a.s2'))}</h2>${errTop}<div class="form-grid">
+    ${fieldHTML('level',t('a.level'),'select',[['',S.lang==='zh'?'请选择':'Select…'],...DEGREES.map(d=>[d,degL(d)])])}
+    ${fieldHTML('inst',t('a.inst'))}
+    <div>${fieldHTML('gpa',t('a.gpa'))}<p class="hint" style="margin-top:4px">${esc(t('a.gpaHint'))}</p></div>
+    ${fieldHTML('hsk',t('a.hsk'),'select',[['',t('a.none')],...[1,2,3,4,5,6].map(n=>['HSK '+n,'HSK '+n])])}
+    ${fieldHTML('engTest',t('a.eng'),'select',[['',t('a.none')],['IELTS','IELTS'],['TOEFL','TOEFL iBT'],['Duolingo','Duolingo'],['Native','English-medium / native']])}
+    ${fieldHTML('engScore',t('a.score'))}
+    <label class="check full" style="min-height:auto"><input type="checkbox" name="schol" ${A.f.schol?'checked':''}>${esc(t('a.schol'))}</label>
+    ${A.f.schol?`<div class="full">${fieldHTML('scholType',t('a.scholType'),'select',[['CSC','Chinese Government Scholarship (CSC)'],['Shandong Provincial','Shandong Provincial Government Scholarship'],['Sister-City','Shandong Sister-City Scholarship'],['University','University scholarship']])}</div>`:''}
+  </div>`+nav(`<button class="btn btn-sea" type="submit">${esc(t('a.next'))}${ico('arrow','sm flip')}</button>`);
+  if(s===3){
+    const lvl=A.f.level;const list=[...PROGRAMS].sort((a,b)=>(b.degree===lvl)-(a.degree===lvl));
+    return `<h2>${esc(t('a.choose'))}</h2><p class="lede">${lvl?esc(t('a.matchLevel',{level:degL(lvl)})):''} <span class="illus">${esc(t('dir.illus'))}</span></p>${errTop}
+    <p class="pick-count" style="margin-top:16px" aria-live="polite">${ico('check','sm')}${esc(t('a.chosen',{n:A.progs.length}))}</p>
+    <ul class="pick-list">${list.map(p=>{const on=A.progs.includes(p.id);const off=!on&&A.progs.length>=3;return `<li><label class="pick ${on?'sel':''} ${off?'off':''}"><input type="checkbox" value="${p.id}" ${on?'checked':''} ${off?'disabled':''}><span><b>${esc(L(p.name))}</b><small>${esc(UNIS[p.uni].short)} · ${esc(cityL(p.city))} · ${esc(degL(p.degree))} · ${esc(lngL(p.lang))}</small></span><span class="fee num">RMB ${fmt(p.fee)}<br>${p.deadline}</span></label></li>`}).join('')}</ul>`+nav(`<button class="btn btn-sea" type="submit">${esc(t('a.next'))}${ico('arrow','sm flip')}</button>`);
+  }
+  if(s===4)return `<h2>${esc(t('a.s4'))}</h2><p class="lede">${esc(t('a.docsLead'))}</p>
+    <ul class="docs">${DOCS.map(([k,req])=>{const d=A.docs[k];return `<li class="doc ${d?'ok':''}" data-doc="${k}"><div><b>${esc(t('doc.'+k))}</b><span class="${req?'req-tag':'opt-tag'}">${esc(t(req?'a.req':'a.opt'))}</span>
+      <p class="st">${d?ico('check','sm')+esc(t('a.uploaded'))+' · '+esc(d):ico('file','sm')+'PDF, JPG · max 10 MB'}</p><div class="bar" ${d?'hidden':''}><i></i></div></div>
+      <button class="btn ${d?'btn-quiet':'btn-ghost'} btn-sm" type="button" data-up="${k}">${ico('upload','sm')}${esc(t(d?'a.replace':'a.upload'))}</button></li>`}).join('')}</ul>`+nav(`<button class="btn btn-sea" type="submit">${esc(t('a.next'))}${ico('arrow','sm flip')}</button>`);
+  /* step 5 */
+  const unis=[...new Set(A.progs.map(id=>progById(id).uni))];
+  const first=store.get('sis.firstTouch',null),last=store.get('sis.lastTouch',null);
+  const via=first&&first.channel!=='direct'?first:(last&&last.channel!=='direct'?last:null);
+  const cn=COUNTRIES.find(c=>c[0]===A.f.country);
+  return `<h2>${esc(t('a.s5'))}</h2>${errTop}
+    <h3 class="h3" style="margin-top:18px;font-size:1.2rem">${esc(t('a.review'))}</h3>
+    <dl class="review">
+      <div><dt>${esc(t('a.name'))}</dt><dd>${esc(A.f.name)}</dd></div><div><dt>${esc(t('a.email'))}</dt><dd>${esc(A.f.email)}</dd></div>
+      <div><dt>${esc(t('a.nat'))}</dt><dd>${esc(cn?cn[1]:'')}</dd></div><div><dt>${esc(t('a.level'))}</dt><dd>${esc(A.f.level?degL(A.f.level):'')}</dd></div>
+      <div><dt>${esc(t('a.gpa'))}</dt><dd>${esc(A.f.gpa)}</dd></div><div><dt>${esc(t('a.eng'))} / HSK</dt><dd>${esc([engStr(),A.f.hsk].filter(Boolean).join(' · ')||t('a.none'))}</dd></div>
+      <div style="grid-column:1/-1"><dt>${esc(t('a.s3'))}</dt><dd>${A.progs.map(id=>{const p=progById(id);return esc(L(p.name)+' · '+uniName(p.uni))}).join('<br>')}</dd></div>
+      <div style="grid-column:1/-1"><dt>${esc(t('a.s4'))}</dt><dd>${DOCS.filter(([k])=>A.docs[k]).length} / ${DOCS.length}</dd></div>
+    </dl>
+    ${via?`<p class="via">${ico('link','sm')}${esc(t('a.via',{src:touchLabel(via)}))}</p>`:''}
+    <h3 class="h3" style="margin-top:26px;font-size:1.2rem">${esc(t('a.consentLead'))}</h3>
+    ${unis.map(u=>`<label class="consent ${A.errors['c_'+u]?'bad':''}"><input type="checkbox" data-consent="${u}" ${A.consent[u]?'checked':''}><span><b>${esc(uniName(u))}</b><span>${esc(t('a.consentText',{uni:uniName(u)}))}</span></span></label>`).join('')}
+    <label class="consent ${A.errors.c_plat?'bad':''}"><input type="checkbox" data-consent="plat" ${A.consent.plat?'checked':''}><span><b>${esc(t('a.consentPlat'))}</b><span>${esc(t('a.consentPlatText'))}</span></span></label>`+
+    nav(`<button class="btn btn-commit" type="submit" id="submit-btn">${esc(t('a.submit'))}${ico('send','sm flip')}</button>`);
+}
+function engStr(){const e=A.f.engTest;if(!e)return '';if(e==='Native')return 'English-medium';return (e==='TOEFL'?'TOEFL':e)+(A.f.engScore?' '+A.f.engScore:'')}
+function readStep(){
+  const form=$('#af');if(!form)return;
+  $$('input[name],select[name]',form).forEach(el=>{if(el.type==='checkbox')A.f[el.name]=el.checked;else A.f[el.name]=el.value.trim()});
+}
+function validate(){
+  const e={},f=A.f,s=A.step,lab=k=>t(k).toLowerCase();
+  if(s===1){if(!f.name)e.name=t('e.req',{f:lab('a.name')});if(!f.email)e.email=t('e.req',{f:lab('a.email')});else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email))e.email=t('e.email');if(!f.country)e.country=t('e.req',{f:lab('a.nat')});if(!f.dob)e.dob=t('e.req',{f:lab('a.dob')})}
+  if(s===2){if(!f.level)e.level=t('e.req',{f:lab('a.level')});if(!f.gpa)e.gpa=t('e.req',{f:lab('a.gpa')});if(f.schol&&!f.scholType)f.scholType='CSC'}
+  if(s===3&&!A.progs.length)e._=t('e.prog');
+  if(s===5){const unis=[...new Set(A.progs.map(id=>progById(id).uni))];unis.forEach(u=>{if(!A.consent[u])e['c_'+u]=1});if(!A.consent.plat)e.c_plat=1;if(Object.keys(e).length)e._=t('e.consent')}
+  A.errors=e;return !Object.keys(e).length;
+}
+function renderApply(focusFirst){
+  const v=$('#v-apply');v.innerHTML=applyHTML();wireApply();
+  if(focusFirst){const bad=$('[aria-invalid="true"]',v)||$('.consent.bad input',v)||$('[role=alert]',v);if(bad)bad.focus();else{const h=$('#af h2',v);if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
+}
+function wireApply(){
+  const form=$('#af');
+  form.onsubmit=e=>{e.preventDefault();readStep();if(!validate()){renderApply(true);return}
+    if(A.step<5){A.step++;A.errors={};saveDraft();renderApply(true);window.scrollTo({top:0,behavior:RM?'auto':'smooth'})}else submitApp()};
+  form.onclick=e=>{
+    const nb=e.target.closest('[data-nav="back"]');if(nb){readStep();A.step=Math.max(1,A.step-1);A.errors={};saveDraft();renderApply(true);return}
+    const up=e.target.closest('[data-up]');if(up)simUpload(up.dataset.up,up);
+  };
+  form.onchange=e=>{
+    const el=e.target;
+    if(el.name==='schol'){readStep();renderApply();$('#a-scholType')&&$('#a-scholType').focus();saveDraft();return}
+    if(A.step===3&&el.type==='checkbox'&&el.value){const id=el.value;if(el.checked){if(A.progs.length>=3){el.checked=false;toast(t('e.max'),'x');return}A.progs.push(id)}else A.progs=A.progs.filter(x=>x!==id);A.errors={};saveDraft();const y=window.scrollY;renderApply();window.scrollTo(0,y);const again=$(`input[value="${id}"]`);if(again)again.focus();return}
+    if(el.dataset.consent){A.consent[el.dataset.consent]=el.checked;saveDraft();el.closest('.consent').classList.toggle('bad',false);return}
+    readStep();saveDraft();
+  };
+  $('#prefill').onclick=prefill;
+  $$('.stepper li').forEach((li,i)=>{if(i+1<A.step){li.style.cursor='pointer';li.onclick=()=>{readStep();A.step=i+1;A.errors={};renderApply(true)}}});
+}
+function simUpload(k,btn){
+  const li=btn.closest('.doc');const bar=li.querySelector('.bar');const st=li.querySelector('.st');
+  btn.disabled=true;bar.hidden=false;st.innerHTML=ico('upload','sm')+esc(t('a.uploading'));
+  requestAnimationFrame(()=>{bar.querySelector('i').style.width='100%'});
+  const names={passport:'passport_photo_page.pdf',transcript:'transcripts_2019-2023.pdf',degree:'bachelor_degree_certificate.pdf',notarization:'notarized_copies.pdf',police:'police_clearance.pdf',physical:'physical_exam_form.pdf',language:'IELTS_TRF.pdf',studyPlan:'study_plan.pdf',recommendation:'recommendation_letters.pdf'};
+  setTimeout(()=>{A.docs[k]=names[k]+' · '+(0.6+Math.random()*1.8).toFixed(1)+' MB';saveDraft();const y=window.scrollY;renderApply();window.scrollTo(0,y);const b=$(`[data-up="${k}"]`);if(b)b.focus()},RM?50:950);
+}
+function prefill(){
+  A={step:5,errors:{},consent:{},
+    f:{name:'Ayesha Khan',email:'ayesha.khan@example.com',country:'PK',dob:'2001-04-17',ref:'PK-QD-017',level:'Master',inst:'University of Karachi, BS Marine Science',gpa:'3.6/4.0',engTest:'IELTS',engScore:'6.5',hsk:'HSK 3',schol:true,scholType:'CSC'},
+    progs:['ouc-mb-m','sdu-cs-m'],
+    docs:{passport:'passport_photo_page.pdf · 1.2 MB',transcript:'transcripts_2019-2023.pdf · 2.1 MB',degree:'bachelor_degree_certificate.pdf · 0.9 MB',language:'IELTS_TRF.pdf · 0.7 MB',studyPlan:'study_plan.pdf · 0.4 MB'}};
+  saveDraft();renderApply(true);window.scrollTo({top:0});toast(t('toast.prefill'),'spark');
+}
+function submitApp(){
+  const btn=$('#submit-btn');btn.disabled=true;btn.innerHTML=esc(t('a.submitting'));
+  const base='SDA-2026-'+String(Math.floor(10000+Math.random()*90000));
+  const now=new Date();const iso=now.toISOString();
+  const first=store.get('sis.firstTouch',{channel:'direct',campaign:'',content:'',at:iso});
+  const last=store.get('sis.lastTouch',{channel:'direct',campaign:'',at:iso});
+  const byUni={};A.progs.forEach(id=>{const p=progById(id);(byUni[p.uni]=byUni[p.uni]||[]).push(p)});
+  const unis=Object.keys(byUni);
+  const cn=COUNTRIES.find(c=>c[0]===A.f.country);
+  const docs={};DOCS.forEach(([k])=>docs[k]=!!A.docs[k]);
+  const records=unis.map((u,i)=>{const p=byUni[u][0];return {
+    id:unis.length>1?base+'-'+(i+1):base,
+    createdAt:iso,name:A.f.name,email:A.f.email,country:A.f.country,countryName:cn?cn[1]:A.f.country,
+    degree:p.degree,program:p.name.en,programId:p.id,university:u,
+    gpa:A.f.gpa,english:engStr(),hsk:A.f.hsk||'',scholarship:!!A.f.schol,scholarshipType:A.f.schol?(A.f.scholType||'CSC'):'',
+    source:{first:{channel:first.channel,campaign:first.campaign||'',content:first.content||'',at:first.at},last:{channel:last.channel,campaign:last.campaign||'',at:last.at}},
+    docs:Object.assign({},docs),
+    /* extras (non-breaking) */
+    ref:base,dob:A.f.dob,institution:A.f.inst,referral:A.f.ref||'',programs:byUni[u].map(x=>({id:x.id,name:x.name.en})),lang:S.lang,consentAt:iso,status:'delivered'
+  }});
+  const all=store.get('sis.apps',[]);const arr=Array.isArray(all)?all:[];records.forEach(r=>arr.push(r));store.set('sis.apps',arr);
+  try{const bc=new BroadcastChannel('sis');records.forEach(r=>bc.postMessage(r));setTimeout(()=>bc.close(),500)}catch(e){}
+  store.set('sis.myApp',{id:base,createdAt:iso,name:A.f.name,email:A.f.email,unis,recordIds:records.map(r=>r.id),deliveredAt:hhmm(now),programs:A.progs});
+  A=blankApp();saveDraft();
+  setTimeout(()=>{location.hash='#success'},RM?0:500);
+}
+
+/* ---------- SUCCESS + TRACK ---------- */
+const STAGES=['submitted','delivered','review','decision','jw202','visa','welcome'];
+function stageOf(rec){
+  const s=String((rec&&(rec.status||rec.decision||rec.stage))||'delivered').toLowerCase();
+  if(/welcome|arriv|enrol/.test(s))return {done:7};
+  if(/visa/.test(s))return {done:6};
+  if(/jw/.test(s))return {done:5};
+  if(/accept|admit|offer/.test(s))return {done:4,note:'accepted'};
+  if(/reject|declin/.test(s))return {done:4,note:'declined'};
+  if(/wait/.test(s))return {done:3,note:'waitlisted'};
+  if(/review|screen|shortlist|interview|scor|rank/.test(s))return {done:2,cur:true};
+  return {done:2};
+}
+function timelineHTML(st,time){
+  return `<ol class="timeline">${STAGES.map((k,i)=>{const done=i<st.done;const cur=i===st.done;return `<li class="${done?'done':cur?'cur':''}"><span class="dot">${done?ico('check','sm'):cur?ico('clock','sm'):''}</span><div><b>${esc(t('t.'+k))}${k==='decision'&&st.note?` · ${esc(st.note)}`:''}</b><p>${esc(t('td.'+k))}</p></div><time class="num">${i<2&&time?time:''}</time></li>`}).join('')}</ol>`;
+}
+function successHTML(){
+  const my=store.get('sis.myApp',null);if(!my)return trackHTML();
+  return `<div class="page-top"></div><section class="success-top on-dark"><div class="wrap">
+    <h1>${esc(t('s.title'))}</h1><p style="margin-top:14px;opacity:.9">${esc(t('s.idLbl'))}</p><p class="appid" id="app-id">${esc(my.id)}</p>
+    <ul class="delivered">${my.unis.map(u=>`<li>${ico('mail','sm')}<span>${esc(t('s.deliv',{uni:uniName(u),t:my.deliveredAt}))}</span></li>`).join('')}</ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn btn-quiet" href="#track">${esc(t('s.track'))}${ico('arrow','sm flip')}</a></div>
+    <p style="margin-top:16px;font-size:.88rem;opacity:.85">${esc(t('s.saved'))}</p>
+  </div></section>
+  <div class="roof" style="--below:var(--plaster)" aria-hidden="true"></div>
+  <section class="wrap" style="padding-block:clamp(32px,5vw,56px) 96px;max-width:860px"><h2 class="h2" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">${esc(t('s.next'))}</h2>${timelineHTML({done:2},my.deliveredAt)}</section>`;
+}
+function trackHTML(){
+  const my=store.get('sis.myApp',null);
+  if(!my)return `<div class="page-top"></div><header class="phead on-dark"><div class="wrap"><h1>${esc(t('tr.title'))}</h1></div></header><div class="roof" style="--below:var(--plaster)" aria-hidden="true"></div>
+    <section class="wrap empty" style="padding-block:72px 120px"><h3>${esc(t('tr.empty'))}</h3><p class="measure" style="margin-inline:auto">${esc(t('tr.emptyHint'))}</p><a class="btn btn-commit" href="#apply" style="margin-top:22px">${esc(t('tr.start'))}</a></section>`;
+  const apps=store.get('sis.apps',[]);const recs=(Array.isArray(apps)?apps:[]).filter(a=>a&&(a.ref===my.id||String(a.id||'').indexOf(my.id)===0));
+  const per=my.unis.map(u=>recs.filter(r=>r.university===u).pop()||{university:u,status:'delivered',id:my.id});
+  const overall=per.reduce((m,r)=>{const s=stageOf(r);return s.done>m.done?s:m},{done:2});
+  return `<div class="page-top"></div><header class="phead on-dark"><div class="wrap"><h1>${esc(t('tr.title'))}</h1><p class="appid" style="color:var(--plaster)">${esc(my.id)}</p><p>${esc(my.name)} · ${esc(my.email)}</p></div></header>
+  <div class="roof" style="--below:var(--plaster)" aria-hidden="true"></div>
+  <div class="wrap track-grid"><section><h2 class="h3" style="margin-top:0">${esc(t('s.next'))}</h2>${timelineHTML(overall,my.deliveredAt)}</section>
+    <section><h2 class="h3" style="margin-top:0;margin-bottom:14px">${esc(t('tr.per'))}</h2>${per.map(r=>{const st=stageOf(r);const label=st.note||(st.done>=4?t('t.'+STAGES[Math.min(st.done-1,6)]):t(st.cur?'t.review':'t.delivered'));const p=(r.programs&&r.programs.map(x=>x.name).join(', '))||r.program||'';
+      return `<article class="uni-status"><h4>${esc(uniName(r.university))}</h4><p>${esc(p)}</p><div class="row"><span class="chip ${st.note==='declined'?'solid':'pine'}">${ico(st.note==='declined'?'x':'check','sm')}${esc(label)}</span><span class="hint num">${esc(r.id||'')}</span></div></article>`}).join('')}</section></div>`;
+}
+/* live updates from the university console */
+try{const bc=new BroadcastChannel('sis');bc.onmessage=()=>{if(S.route==='track'||S.route==='success')render()}}catch(e){}
+window.addEventListener('storage',e=>{if(e.key==='sis.apps'&&(S.route==='track'||S.route==='success'))render()});
+
+/* ---------- CHAT ---------- */
+function renderChatShell(){
+  $('#chat-fab').innerHTML=`<span class="dot" aria-hidden="true"></span>${ico('chat')}<span>${esc(t('chat.fab'))}</span>`;
+  const log=$('#chat-log');const keep=log?log.innerHTML:'';
+  $('#chat').innerHTML=`<div class="chat-h on-dark"><div><h3 id="chat-title">${esc(t('chat.title'))}</h3><small>${ico('shield','sm')}${esc(t('chat.label'))}</small></div><button class="chat-x" type="button" id="chat-x" aria-label="${esc(t('chat.close'))}">${ico('x')}</button></div>
+  <div class="chat-log" id="chat-log" aria-live="polite">${keep||`<div class="msg bot">${esc(t('chat.hello'))}</div>`}</div>
+  <div class="chips" id="chat-chips">${QA.map(q=>`<button type="button" data-q="${q.id}">${esc(L(q.q))}</button>`).join('')}</div>
+  <form class="chat-f" id="chat-f"><label class="sr" for="chat-in">${esc(t('chat.ph'))}</label><input class="input" id="chat-in" autocomplete="off" placeholder="${esc(t('chat.ph'))}"><button type="submit" aria-label="${esc(t('chat.send'))}">${ico('send','sm flip')}</button></form>`;
+  $('#chat-x').onclick=()=>toggleChat(false);
+  $('#chat-chips').onclick=e=>{const b=e.target.closest('[data-q]');if(b){const q=QA.find(x=>x.id===b.dataset.q);ask(L(q.q),q)}};
+  $('#chat-f').onsubmit=e=>{e.preventDefault();const v=$('#chat-in').value.trim();if(!v)return;$('#chat-in').value='';const lv=v.toLowerCase();const q=QA.find(x=>x.k.some(k=>lv.includes(k)));ask(v,q)};
+}
+function ask(text,q){
+  const ch=$('#chat-chips');if(ch)ch.classList.add('row');const log=$('#chat-log');log.insertAdjacentHTML('beforeend',`<div class="msg me">${esc(text)}</div><div class="msg bot typing" id="typing"><i></i><i></i><i></i></div>`);log.scrollTop=log.scrollHeight;
+  setTimeout(()=>{const ty=$('#typing');if(ty)ty.remove();log.insertAdjacentHTML('beforeend',`<div class="msg bot">${esc(q?L(q.a):t('chat.fallback'))}${q?`<span class="srcs">${esc(t('chat.src'))}: ${esc(q.src)}</span>`:''}</div>`);log.scrollTop=log.scrollHeight},RM?100:900);
+}
+function toggleChat(open){S.chatOpen=open;$('#chat').classList.toggle('open',open);$('#chat-fab').setAttribute('aria-expanded',open);$('#chat-fab').style.visibility=open?'hidden':'';if(open)setTimeout(()=>$('#chat-in').focus(),200);else $('#chat-fab').focus()}
+$('#chat-fab').onclick=()=>toggleChat(true);
+
+/* ---------- FOOTER ---------- */
+function renderFooter(){
+  const zh=S.lang==='zh';
+  $('#ftr').innerHTML=`<div class="wrap"><div class="ftr-grid">
+    <div><a class="logo" href="#home">${LOGO}<span><span class="l-en">Study in Shandong</span><br><span class="l-zh">留学山东</span></span></a>
+      <p style="margin-top:14px;max-width:46ch;color:rgba(243,239,231,.8)">${esc(t('ftr.tag'))}</p>
+      <h4 style="margin-top:24px">${esc(t('ftr.follow'))}</h4>
+      <div class="social">${[['ig','Instagram'],['tiktok','TikTok'],['yt','YouTube'],['fb','Facebook'],['vk','VK'],['wechat','WeChat']].map(([i,n])=>`<a href="#home" aria-label="${n} (demo link)" title="${n}">${ico(i)}</a>`).join('')}</div></div>
+    <div><h4>${esc(t('ftr.explore'))}</h4><ul><li><a href="#universities">${esc(t('nav.unis'))}</a></li><li><a href="#ouc">${esc(uniName('ouc'))}</a></li><li><a href="#sdu">${esc(uniName('sdu'))}</a></li><li><a href="#cities">${esc(t('nav.cities'))}</a></li><li><a href="#scholarships">${esc(t('nav.scholar'))}</a></li></ul></div>
+    <div><h4>${esc(t('ftr.help'))}</h4><ul><li><a href="#apply">${esc(t('nav.apply'))}</a></li><li><a href="#track">${esc(t('nav.track'))}</a></li><li><button type="button" class="linkish" data-openchat style="background:none;border:0;padding:0;color:inherit">${esc(t('chat.fab'))}</button></li><li><a href="#home">${esc(t('ftr.privacy'))}</a></li></ul></div>
+  </div>
+  <p class="credits"><b>${esc(t('concept'))}.</b> ${esc(zh?'非官方网站；项目、学生口述与日期为示意。':'Not an official site; programs, student voices and some dates are illustrative.')} <b>${esc(t('ftr.creditsLbl'))}:</b> Video: Pexels contributors (Pexels License). Qingdao aerials are Shandong footage; mountain stairs (Mount Tai stand-in), campus, students, tea, high-speed train, calligraphy and lantern clips are generic China footage, not filmed in Shandong. Photos via Wikimedia Commons: Zhanqiao Pier (K.Y.K.Z.K., CC BY-SA 4.0); Zhanqiao, No. 2 Beach, St Michael’s, SDU Qingdao campus (Windmemories, CC BY-SA 4.0); Badaguan (M. Weitzel, CC BY-SA 2.5); Laoshan (Kobe Bryn, CC BY 3.0); Baotu Spring (Ermell, CC BY-SA 4.0); Daming Lake (HMGiovanniV, CC BY-SA 4.0); Qianfo Shan view, Qufu Hall of Integration (Gary Todd, CC0); Mount Tai South Gate (Liuxingy, CC BY-SA 4.0; Rolf Müller, CC BY-SA 3.0); Temple of Confucius (brett Vachon, CC BY 2.0); OUC Yushan campus (猫猫的日记本, CC BY-SA 3.0); SDU Weihai campus (Scott Edmunds, CC BY 2.0); Penglai Pavilion (Chrishcn, CC BY 2.0); Weifang Kite Museum (Ngguls, CC BY-SA 4.0); Weihai Bay (Super Wang, CC BY-SA 4.0). Fonts: Bricolage Grotesque, Golos Text, Noto Sans Arabic (SIL OFL).</p></div>`;
+  $('[data-openchat]',$('#ftr')).onclick=()=>toggleChat(true);
+}
+
+/* ---------- ROUTER ---------- */
+const ROUTES={home:'home','':'home',universities:'universities',ouc:'uni',sdu:'uni',cities:'cities',scholarships:'scholarships',apply:'apply',track:'track',success:'track',life:'home',events:'home',why:'home',unis:'home',scholar:'home',friends:'home'};
+let lastKey='';
+function render(keepScroll){
+  const h=(location.hash||'#home').slice(1).split('?')[0];
+  const view=ROUTES[h]||'home';
+  const prevRoute=S.route;
+  S.route=h==='success'?'success':view;
+  const key=h+'|'+S.lang;
+  $$('.view').forEach(v=>v.classList.remove('on','view-enter'));
+  const vid={home:'v-home',universities:'v-universities',uni:'v-uni',cities:'v-cities',scholarships:'v-scholarships',apply:'v-apply',track:'v-track'}[view];
+  const el=$('#'+vid);
+  if(view==='home'){el.innerHTML=homeHTML();initHero();wireLazyVideos(el);wireScholar($('#scholar .wrap'),3)}
+  else if(view==='universities'){el.innerHTML=dirHTML();wireDir();}
+  else if(view==='uni'){if(prevRoute!=='uni'||lastKey.split('|')[0]!==h)S.uniTab='prog';el.innerHTML=uniHTML(h);wireUni(h);wireLazyVideos(el)}
+  else if(view==='cities'){el.innerHTML=citiesHTML();wireLazyVideos(el)}
+  else if(view==='scholarships'){el.innerHTML=scholarPageHTML();wireScholar($('#sch-host'),0)}
+  else if(view==='apply'){renderApply()}
+  else if(view==='track'){el.innerHTML=h==='success'?successHTML():trackHTML()}
+  el.classList.add('on');if(!keepScroll&&key!==lastKey)el.classList.add('view-enter');
+  if(view!=='home'){clearTimeout(reel.timer);if(heroIO)heroIO.disconnect()}
+  renderHeader();
+  const anchor={life:'life',events:'events',why:'why',unis:'unis',scholar:'scholar',friends:'friends'}[h];
+  if(!keepScroll){if(anchor){requestAnimationFrame(()=>{const a=document.getElementById(anchor);if(a)a.scrollIntoView({behavior:'auto'})})}else if(key!==lastKey)window.scrollTo(0,0)}
+  lastKey=key;
+  document.title=(view==='home'?'':t({universities:'nav.unis',uni:'nav.unis',cities:'nav.cities',scholarships:'nav.scholar',apply:'a.title',track:'tr.title'}[view])+' · ')+(view==='uni'?L(UNIS[h].name)+' · ':'')+'Study in Shandong · 留学山东';
+  updateHeaderSolid();
+}
+/* Apply buttons anywhere: add program then go to apply */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-apply]');
+  if(b){const id=b.dataset.apply;if(!A.progs.includes(id)){if(A.progs.length>=3){toast(t('e.max'),'x');return}A.progs.push(id);saveDraft()}toast((t('toast.added')||'').replace('{p}',L(progById(id).name)),'check');location.hash='#apply';return}
+  const u=e.target.closest('[data-applyuni]');
+  if(u&&!A.progs.some(id=>progById(id).uni===u.dataset.applyuni)&&A.progs.length<3){A.progs.push(PROGRAMS.find(p=>p.uni===u.dataset.applyuni).id);saveDraft()}
+});
+window.addEventListener('hashchange',()=>{closeSheet&&$('#sheet').classList.contains('open')&&closeSheet();render()});
+
+/* ---------- boot ---------- */
+const q=new URLSearchParams(location.search);
+const saved=store.get('sis.lang',null);
+setLang(q.get('lang')&&I[q.get('lang')]?q.get('lang'):(saved||'en'));
+})();
+</script>
+</body>
+</html>
